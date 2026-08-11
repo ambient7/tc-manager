@@ -1,11 +1,16 @@
 extends Control
 
+const CARRERA_CUSTOM = preload("uid://drtc3q7txlvdx")
+const CARRERA = preload("uid://cpd3nsmd5jp87")
+
+
 @onready var ventana_equipo: Control = $VentanaEquipo
 
 var pilotos: Array[Piloto]
 var mecanicos : Array[Mecanico]
 
 func _ready() -> void:
+	ventana_equipo.carrera_custom_elegida.connect(_carrera_custom)
 	stock_tienda(3)
 
 func _terminar_dia():
@@ -53,6 +58,20 @@ func entrenamiento(piloto: Piloto):
 		)
 		ventana_equipo.agregar_noticia(noticia)
 
+func _carrera_custom():
+	var carrera_custom_instancia = CARRERA_CUSTOM.instantiate()
+	carrera_custom_instancia.carrera_elegida.connect(_carrera)
+	add_child(carrera_custom_instancia)
+
+func _carrera(pista:PistaBase, premio:int):
+	ventana_equipo.visible = false
+	var carrera_instancia = CARRERA.instantiate()
+	carrera_instancia.carrera_terminada.connect(_on_carrera_terminada)
+	add_child(carrera_instancia)
+	carrera_instancia.setup(pista,premio)
+	
+func _on_carrera_terminada():
+	ventana_equipo.visible = true
 
 func _on_ventana_equipo_dia_terminado() -> void:
 	_terminar_dia()

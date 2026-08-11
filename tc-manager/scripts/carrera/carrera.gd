@@ -72,10 +72,11 @@ var premio_final: int
 var mecanicos_elegidos: Array[Mecanico]
 var sprites: Dictionary = {}  # piloto → Sprite2D
 
+signal carrera_terminada
+
 
 func _ready() -> void:
-	if pista == null:
-		setup(PISTA_OBLIGADO.instantiate(),150000)
+	pass
 
 func setup(pistain: PistaBase, premio:int):
 	
@@ -340,6 +341,4 @@ func _on_but_comenzar_pressed() -> void:
 
 
 func _on_but_continuar_pressed() -> void:
-	self.get_parent().add_child(MASTER.instantiate())
-
 	queue_free()

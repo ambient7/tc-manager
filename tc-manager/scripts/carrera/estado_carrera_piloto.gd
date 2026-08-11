@@ -8,6 +8,8 @@ var auto_data: Auto
 
 var jugador: bool = false
 
+var estilo: Piloto.EstiloConduccion = Piloto.EstiloConduccion.TACTICO
+
 # Posición en la carrera
 var progreso_metros: float = 0.0    # metros totales recorridos (incluye vueltas)
 var vuelta_actual: int = 1

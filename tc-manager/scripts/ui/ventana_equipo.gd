@@ -19,12 +19,15 @@ const ITEM_MECANICO_TIENDA = preload("uid://dveh6dl5vl442")
 const ITEM_MECANICO = preload("uid://oy6qfcljq85r")
 const ITEM_AUTO_TIENDA = preload("uid://b2ogtsvskoxsi")
 const ITEM_AUTO_EQUIPO = preload("uid://dfas7vddxo3qw")
+const CARRERA_CUSTOM = preload("uid://drtc3q7txlvdx")
 
 
 var pilotosDisponibles: Array[Piloto]
 var mecanicos_disponibles: Array[Mecanico]
 
 var autos_todos: Array[Auto]
+
+signal carrera_custom_elegida
 
 func _ready() -> void:
 	_cargar_autos_todos()
@@ -171,3 +174,7 @@ func _on_piloto_entrenar(piloto):
 	)
 	
 	agregar_noticia(noticia)
+
+
+func _on_but_carrera_custom_pressed() -> void:
+	carrera_custom_elegida.emit()

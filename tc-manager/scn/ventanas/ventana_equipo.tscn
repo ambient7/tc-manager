@@ -187,4 +187,17 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
+[node name="ButCarreraCustom" type="Button" parent="." unique_id=561709300]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -352.0
+offset_top = 8.0
+offset_right = -200.0
+offset_bottom = 56.0
+grow_horizontal = 0
+text = "Carrera Custom"
+
 [connection signal="pressed" from="butTerminarDia" to="." method="_on_but_terminar_dia_pressed"]
+[connection signal="pressed" from="ButCarreraCustom" to="." method="_on_but_carrera_custom_pressed"]

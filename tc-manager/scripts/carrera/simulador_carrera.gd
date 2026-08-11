@@ -14,6 +14,23 @@ const DISTANCIA_REBASE_METROS = 15.0   # qué tan cerca deben estar para intenta
 const FACTOR_DESGASTE_CURVA = 2.5
 const FACTOR_DESGASTE_RECTA = 1.0
 
+const FACTOR_VELOCIDAD_CURVA_ESTILO = {
+	Piloto.EstiloConduccion.RELAJADO: 0.92,
+	Piloto.EstiloConduccion.TACTICO: 1.0,
+	Piloto.EstiloConduccion.AGRESIVO: 1.08,
+}
+const FACTOR_DESGASTE_ESTILO = {
+	Piloto.EstiloConduccion.RELAJADO: 0.8,
+	Piloto.EstiloConduccion.TACTICO: 1.0,
+	Piloto.EstiloConduccion.AGRESIVO: 1.35,
+}
+const FACTOR_POTENCIAL_ESTILO = {
+	Piloto.EstiloConduccion.RELAJADO: 0.85,
+	Piloto.EstiloConduccion.TACTICO: 1.0,
+	Piloto.EstiloConduccion.AGRESIVO: 1.25,
+}
+
+
 const TAMAÑO_CREW_MAXIMO = 4
 
 const MODIFICADOR_MEJOR_MECANICO = 0.75
@@ -243,7 +260,7 @@ func _calcular_velocidad(estado: EstadoPilotoCarrera, segmento: SegmentoPista) -
 	var ruedas = estado.auto_data.ruedas
 
 	if segmento.tipo == SegmentoPista.TIPO.RECTA:
-		return min(motor.velocidad_maxima, segmento.velocidad_max)
+		return min(motor.velocidad_maxima, segmento.velocidad_max) * ruedas.modificador_rendimiento()
 	else:
 		var eficiencia = clamp(
 			float(estado.piloto.habilidad) / float(segmento.habilidad_requerida),

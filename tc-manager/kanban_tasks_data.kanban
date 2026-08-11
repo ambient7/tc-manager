@@ -16,17 +16,15 @@
 				"4fb78b89-02ef-4921-9da0-e68133775711",
 				"368c78ac-1bef-44d0-a6e3-e6a0f12cf5dc",
 				"ef19f99e-21cc-4493-ac03-91ceb6eb76df",
-				"0d44e33b-5fc4-4acb-b923-40dfd79b88b4"
+				"0d44e33b-5fc4-4acb-b923-40dfd79b88b4",
+				"a598c1ad-1187-4b77-8024-66ce888bba73",
+				"0421524f-9434-4f7a-bff2-eae3beef29c3"
 			]
 		},
 		{
 			"uuid": "edd3ac38-c4cf-4eb6-b948-426196dd3bc6",
 			"title": "Doing",
-			"tasks": [
-				"abe8c6ed-dd1b-4410-b009-36adf643c81c",
-				"4787fac4-d735-4d91-8caf-2a5e204a7fd0",
-				"a598c1ad-1187-4b77-8024-66ce888bba73"
-			]
+			"tasks": []
 		},
 		{
 			"uuid": "1c590cf3-aaa4-4cf7-9328-9459224175f3",
@@ -35,7 +33,9 @@
 				"6f5c4d62-3908-4fb1-8137-81d9b38d85dc",
 				"cf74a9f3-8f2d-4381-a98a-e3e8eecb5cd2",
 				"123e8b45-1988-4aa6-8f51-36d3a8f84100",
-				"2ac98d6f-87f8-4f62-b068-67a9bc3ce114"
+				"2ac98d6f-87f8-4f62-b068-67a9bc3ce114",
+				"abe8c6ed-dd1b-4410-b009-36adf643c81c",
+				"4787fac4-d735-4d91-8caf-2a5e204a7fd0"
 			]
 		}
 	],
@@ -162,6 +162,13 @@
 		{
 			"uuid": "a598c1ad-1187-4b77-8024-66ce888bba73",
 			"title": "Arreglar comienzo de carrera",
+			"description": "",
+			"category": "ddf5c4d5-8639-49b1-95d5-e49da36efe52",
+			"steps": []
+		},
+		{
+			"uuid": "0421524f-9434-4f7a-bff2-eae3beef29c3",
+			"title": "Dificultad de corredores",
 			"description": "",
 			"category": "ddf5c4d5-8639-49b1-95d5-e49da36efe52",
 			"steps": []

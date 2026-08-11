@@ -12,6 +12,12 @@ enum ESTADO_PILOTO {
 	
 }
 
+enum EstiloConduccion {
+	RELAJADO,
+	TACTICO,
+	AGRESIVO
+}
+
 @export var nombre: String
 @export var apellido: String
 
