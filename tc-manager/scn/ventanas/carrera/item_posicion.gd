@@ -12,6 +12,8 @@ const MEDAL_3_RD = preload("uid://dkcofp44rvygq")
 const NODE_WARNING = preload("uid://dgjmtspryavlb")
 const SKULL = preload("uid://bkutygbxro7yf")
 const WRENCH = preload("uid://csi6ucctnlhaf")
+const BANDAGES = preload("uid://cxsjnwupd7kg4")
+const EXPLOSION = preload("uid://ds5svynpktbm4")
 
 
 var posicion
@@ -41,6 +43,13 @@ func actualizar_datos(pos,nom,estado,lugar,jugador):
 					texture_rect.texture = FLAG_CHECKERED
 		2:
 			texture_rect.texture = WRENCH
+		3:
+			texture_rect.texture = BANDAGES
+		4:
+			texture_rect.texture = EXPLOSION
+			label_posicion.text = "X"
+			label_posicion.modulate = Color.DIM_GRAY
+			label_nombre.modulate = Color.DIM_GRAY
 	
 func _formatear_apellido(apellido):
 # Split the string by spaces and remove any extra empty spaces

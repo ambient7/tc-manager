@@ -6,6 +6,7 @@ const BotonSeleccionPista = preload("uid://b46dngp2fvv3n")
 @onready var pistas_container: VBoxContainer = $ScrollContainer/PistasContainer
 @onready var spin_premio: SpinBox = $SpinPremio
 @onready var but_cancelar: Button = $ButCancelar
+@onready var but_comenzar: Button = $ButComenzar
 
 
 var premio: int
@@ -36,6 +37,7 @@ func _importar_pistas():
 
 func _seleccionar_pista(pistabut):
 	
+	but_comenzar.disabled = false
 	pista_seleccionada = pistabut
 	print(pista_seleccionada.nombre_pista)
 	label_pista_seleccionada.text = pista_seleccionada.nombre_pista

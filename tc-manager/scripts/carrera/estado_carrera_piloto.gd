@@ -14,6 +14,8 @@ var estilo: Piloto.EstiloConduccion = Piloto.EstiloConduccion.TACTICO
 var progreso_metros: float = 0.0    # metros totales recorridos (incluye vueltas)
 var vuelta_actual: int = 1
 var lugar: int = 0
+var accidentado: bool = false
+var tiempo_recuperacion_restante: float = 0.0
 
 # Física de simulación
 var velocidad_actual: float = 0.0   # km/h actual
@@ -30,6 +32,7 @@ var mecanicos_asignados: Array[Mecanico] = []
 
 # Carrera terminada
 var termino: bool = false
+var dnf: bool = false
 
 func progreso_en_vuelta_actual(longitud_pista: float) -> float:
 	return fmod(progreso_metros, longitud_pista)

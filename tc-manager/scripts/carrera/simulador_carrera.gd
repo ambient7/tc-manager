@@ -29,7 +29,19 @@ const FACTOR_POTENCIAL_ESTILO = {
 	Piloto.EstiloConduccion.TACTICO: 1.0,
 	Piloto.EstiloConduccion.AGRESIVO: 1.25,
 }
+const FACTOR_RIESGO_ESTILO = {
+	Piloto.EstiloConduccion.RELAJADO: 0.5,
+	Piloto.EstiloConduccion.TACTICO: 1.0,
+	Piloto.EstiloConduccion.AGRESIVO: 1.8,
+}
 
+const PROB_BASE_CURVA = 0.03    # probabilidad/seg por cada 100% de exceso de velocidad — arrancá bajo y ajustá jugando
+const PROB_BASE_REBASE = 0.02   # probabilidad por intento de rebase, ya escalada por riesgo
+
+enum GravedadAccidente { LEVE, GRAVE }
+const PENALIZACION_LEVE_SEGUNDOS = Vector2(5.0, 15.0)
+
+signal accidente_ocurrido(estado: EstadoPilotoCarrera, gravedad: GravedadAccidente)
 
 const TAMAÑO_CREW_MAXIMO = 4
 
@@ -58,6 +70,7 @@ var index_jugador: int = -1  # índice en `estados` que controla el jugador
 
 var mecanicos: Array[Mecanico]
 
+signal carrera_comenzada
 signal vuelta_completada(estado: EstadoPilotoCarrera)
 signal pit_stop_realizado(estado: EstadoPilotoCarrera, es_jugador: bool)
 signal rebase_ocurrido(atacante: EstadoPilotoCarrera, defensor: EstadoPilotoCarrera, exito: bool)
@@ -120,25 +133,27 @@ func iniciar(p: PistaBase, participantes: Array, idx_jugador: int) -> void:
 		e.piloto = participantes[i].piloto
 		e.auto_data = participantes[i].auto
 		e.mecanicos_asignados = participantes[i].mecanicos
+		var estilo_random: Piloto.EstiloConduccion = randi_range(0, Piloto.EstiloConduccion.size() - 1)
+		e.estilo = estilo_random
 		e.lugar = i + 1
 		e.progreso_metros += e.lugar * 16
 		if i == index_jugador:
+			e.estilo = Piloto.EstiloConduccion.TACTICO
 			e.jugador = true
 		estados.append(e)
 	
 	estados_ordenados = _actualizar_lugares()
 	progreso_actualizado.emit(estados_ordenados)
-	await get_tree().create_timer(3).timeout
-
+	
+	carrera_comenzada.emit()
+	
 	corriendo = true
 
 
 func _process(delta: float) -> void:
 	if not corriendo: 
 		return
-	
-	
-	
+		
 	var delta_time = delta * velocidad_sim
 	var longitud_pista = pista.longitud_total_metros()
 	var longitud_carrera = longitud_pista * pista.vueltas
@@ -146,6 +161,10 @@ func _process(delta: float) -> void:
 	for i in estados.size():
 		var estado = estados[i]
 		if estado.termino:
+			continue
+			
+		if estado.accidentado:
+			_calcular_tiempo_accidente(estado, delta)
 			continue
 			
 		if estado.en_boxes:
@@ -208,9 +227,34 @@ func _procesar_boxes(estado: EstadoPilotoCarrera, dt: float) -> void:
 		var es_jugador = estados.find(estado) == index_jugador
 		pit_stop_realizado.emit(estado, es_jugador)
 
+func _factor_desgaste_promedio_pista() -> float:
+	var largo_total = 0.0
+	var ponderado = 0.0
+	for s in pista.segmentos:
+		var factor: float
+		if s.tipo == SegmentoPista.TIPO.RECTA:
+			factor = FACTOR_DESGASTE_RECTA
+		else:
+			match s.angulo:
+				1: factor = FACTOR_DESGASTE_CURVA
+				2: factor = FACTOR_DESGASTE_CURVA - 0.5
+				3: factor = FACTOR_DESGASTE_CURVA - 0.1
+				_: factor = FACTOR_DESGASTE_CURVA
+		largo_total += s.longitud
+		ponderado += s.longitud * factor
+	return ponderado / largo_total if largo_total > 0.0 else 1.0
+
+func _desgaste_estimado_por_vuelta(estado: EstadoPilotoCarrera) -> float:
+	var ruedas = estado.auto_data.ruedas
+	var km_por_vuelta = pista.longitud_total_metros() / 1000.0
+	var desgaste_absoluto = km_por_vuelta * ruedas.desgaste_por_km * _factor_desgaste_promedio_pista() * FACTOR_DESGASTE_ESTILO[estado.estilo]
+	return desgaste_absoluto / ruedas.vida_max
+
+
 func _evaluar_pit_ia(estado: EstadoPilotoCarrera, longitud_pista: float, longitud_carrera: float) -> void:
 	var vueltas_restantes = pista.vueltas - estado.vuelta_actual
-	if estrategia_ia.debe_entrar_boxes(estado, vueltas_restantes):
+	var desgaste_por_vuelta = _desgaste_estimado_por_vuelta(estado)
+	if estrategia_ia.debe_entrar_boxes(estado, vueltas_restantes, desgaste_por_vuelta):
 		estado.entrar_a_boxes = true
 
 func entrar_boxes_jugador() -> void:
@@ -253,6 +297,7 @@ func _avanzar_estado(estado: EstadoPilotoCarrera, dt: float, longitud_pista: flo
 
 	_aplicar_potencial(estado, segmento, dt)
 	_aplicar_desgaste(estado, segmento, metros_recorridos)
+	_chequear_riesgo_curva(estado, segmento, velocidad, dt)
 	_chequear_nueva_vuelta(estado, longitud_pista)
 
 func _calcular_velocidad(estado: EstadoPilotoCarrera, segmento: SegmentoPista) -> float:
@@ -274,11 +319,12 @@ func _calcular_velocidad(estado: EstadoPilotoCarrera, segmento: SegmentoPista) -
 				velocidad_angulo = 1.2
 			3:
 				velocidad_angulo = 1.5
-		return float(motor.aceleracion * velocidad_angulo) * eficiencia * ruedas.modificador_rendimiento()
+		var velocidad_base = float(motor.aceleracion * velocidad_angulo) * eficiencia * ruedas.modificador_rendimiento()
+		return velocidad_base * FACTOR_VELOCIDAD_CURVA_ESTILO[estado.estilo]
 
 func _aplicar_potencial(estado: EstadoPilotoCarrera, segmento: SegmentoPista, dt: float) -> void:
 	if segmento.tipo == SegmentoPista.TIPO.RECTA:
-		estado.potencial += float(estado.piloto.experiencia) * 0.1 * dt
+		estado.potencial += float(estado.piloto.experiencia) * 0.1 * dt  * FACTOR_POTENCIAL_ESTILO[estado.estilo]
 	else:
 		estado.potencial = 0.0
 
@@ -296,6 +342,7 @@ func _aplicar_desgaste(estado: EstadoPilotoCarrera, segmento: SegmentoPista, met
 			3:
 				factor = FACTOR_DESGASTE_CURVA - 0.1
 		
+	factor *= FACTOR_DESGASTE_ESTILO[estado.estilo]
 	estado.auto_data.ruedas.aplicar_desgaste(km, factor)
 
 func _chequear_nueva_vuelta(estado: EstadoPilotoCarrera, longitud_pista: float) -> void:
@@ -341,21 +388,27 @@ func _intentar_rebase(atacante: EstadoPilotoCarrera, defensor: EstadoPilotoCarre
 		defensor.progreso_metros = temp - 0.5
 		atacante.potencial = 0.0
 		rebase_ocurrido.emit(atacante, defensor, true)
+		_chequear_riesgo_rebase(atacante, defensor)
 	elif ventaja > defensa * 0.7:
 		atacante.potencial *= 0.5
 		defensor.potencial *= 0.5
 		rebase_ocurrido.emit(atacante, defensor, false)
+		_chequear_riesgo_rebase(atacante, defensor)
 
 func _actualizar_lugares():
 	# separar quiénes siguen en carrera
 	var en_pista: Array[EstadoPilotoCarrera] = []
+	var retirados: Array[EstadoPilotoCarrera] = []
 	
 	for estado in estados:
 		if not estado.termino:
 			en_pista.append(estado)
+		if estado.dnf:
+			retirados.append(estado)
 
 	en_pista.sort_custom(_comparar_progreso)
-
+	retirados.sort_custom(_comparar_progreso)
+	
 	var lugar_actual = 1
 	for estado in pilotos_terminados:
 		estado.lugar = lugar_actual
@@ -363,10 +416,14 @@ func _actualizar_lugares():
 	for estado in en_pista:
 		estado.lugar = lugar_actual
 		lugar_actual += 1
-
+	for estado in retirados:
+		estado.lugar = lugar_actual
+		lugar_actual += 1
+	
 	var orden_completo: Array[EstadoPilotoCarrera] = []
 	orden_completo.append_array(pilotos_terminados)
 	orden_completo.append_array(en_pista)
+	orden_completo.append_array(retirados)
 	return orden_completo
 
 func _comparar_progreso(a: EstadoPilotoCarrera, b: EstadoPilotoCarrera) -> bool:
@@ -393,3 +450,64 @@ func get_estado_jugador() -> EstadoPilotoCarrera:
 	if index_jugador < 0 or index_jugador >= estados.size():
 		return null
 	return estados[index_jugador]
+
+func set_estilo_jugador(estilo: Piloto.EstiloConduccion) -> void:
+	var e = get_estado_jugador()
+	if e != null:
+		e.estilo = estilo
+
+func _riesgo_base(estado: EstadoPilotoCarrera) -> float:
+	var agresividad_norm = float(estado.piloto.agresividad) / 100.0
+	var habilidad_norm = float(estado.piloto.habilidad) / 100.0
+	var riesgo = agresividad_norm * FACTOR_RIESGO_ESTILO[estado.estilo]
+	riesgo *= (1.0 - habilidad_norm * 0.6)
+	return clamp(riesgo, 0.0, 1.0)
+
+func _chequear_riesgo_curva(estado: EstadoPilotoCarrera, segmento: SegmentoPista, velocidad_real: float, dt: float) -> void:
+	if segmento.tipo != SegmentoPista.TIPO.CURVA:
+		return
+
+	var exceso = (velocidad_real / float(segmento.velocidad_max)) - 1.0
+	var riesgo_desgaste = _riesgo_desgaste_ruedas(estado)
+	if exceso <= 0.0:
+		return
+
+	var chance = _riesgo_base(estado) * (exceso + riesgo_desgaste) * PROB_BASE_CURVA * dt
+	if randf() < chance:
+		var gravedad = GravedadAccidente.GRAVE if exceso > 0.5 else GravedadAccidente.LEVE
+		_provocar_accidente(estado, gravedad)
+
+func _riesgo_desgaste_ruedas(estado: EstadoPilotoCarrera) -> float:
+	# 0.0 mientras el rendimiento esté intacto (>50% vida), sube hasta 0.5 con gomas muertas
+	return 1.0 - estado.auto_data.ruedas.modificador_rendimiento()
+
+func _chequear_riesgo_rebase(atacante: EstadoPilotoCarrera, defensor: EstadoPilotoCarrera) -> void:
+	var ventaja = atacante.potencial - defensor.potencial
+	var defensa = float(defensor.piloto.agresividad)
+	var chance = _riesgo_base(atacante) * PROB_BASE_REBASE
+	chance *= 1.0 - clamp(abs(ventaja - defensa) / max(ventaja, defensa, 0.01), 0.0, 1.0)
+	chance *= (1.0 + _riesgo_desgaste_ruedas(atacante) * 2.0)
+	if randf() < chance:
+		_provocar_accidente(atacante, GravedadAccidente.LEVE)
+
+func _provocar_accidente(estado: EstadoPilotoCarrera, gravedad: GravedadAccidente) -> void:
+	accidente_ocurrido.emit(estado, gravedad)
+	print("ACCIDENTE - " + estado.piloto.nombre + " - " + str(gravedad))
+	match gravedad:
+		GravedadAccidente.LEVE:
+			var perdida_tiempo = randf_range(PENALIZACION_LEVE_SEGUNDOS.x, PENALIZACION_LEVE_SEGUNDOS.y)
+			estado.accidentado = true
+			estado.tiempo_recuperacion_restante = perdida_tiempo
+			estado.velocidad_actual = 0.0
+			estado.potencial = 0.0
+		GravedadAccidente.GRAVE:
+			estado.termino = true
+			estado.dnf = true
+			estado.velocidad_actual = 0.0
+
+func _calcular_tiempo_accidente(estado: EstadoPilotoCarrera, dt: float):
+	if estado.tiempo_recuperacion_restante <= 0.0:
+		estado.accidentado = false
+		return
+	
+	estado.tiempo_recuperacion_restante -= dt

@@ -77,6 +77,7 @@ offset_left = 576.0
 offset_top = 16.0
 offset_right = 768.0
 offset_bottom = 80.0
+disabled = true
 text = "COMENZAR"
 
 [node name="LabelPistaSeleccionada" type="Label" parent="." unique_id=1896346607]

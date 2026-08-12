@@ -1,5 +1,5 @@
 extends Resource
 class_name Noticia
 
-@export var titulo: String
-@export var cuerpo: String
+@export_multiline var titulo: String
+@export_multiline var cuerpo: String

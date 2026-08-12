@@ -15,3 +15,4 @@ script = ExtResource("1_2qrnr")
 pista = ExtResource("2_kxu7p")
 
 [node name="Carrera" parent="." unique_id=1902980008 instance=ExtResource("1_3hybk")]
+layout_mode = 1

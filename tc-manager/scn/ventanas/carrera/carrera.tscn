@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://bfk75obdq66j6" path="res://addons/at-icons/node/car.svg" id="7_scjk4"]
 [ext_resource type="Texture2D" uid="uid://dkcofp44rvygq" path="res://addons/at-icons/node/medal_3rd.svg" id="8_scjk4"]
 
+[sub_resource type="ButtonGroup" id="ButtonGroup_afgtr"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hq1yq"]
 bg_color = Color(0.07284262, 0.072842635, 0.072842576, 1)
 
@@ -104,6 +106,7 @@ anchor_bottom = 0.21300001
 offset_top = -0.20000458
 offset_right = -0.06401062
 offset_bottom = 0.19998932
+disabled = true
 text = "Entrar a boxes
 "
 
@@ -145,6 +148,7 @@ anchor_right = 0.95000005
 anchor_bottom = 0.45800003
 offset_bottom = 0.06399536
 toggle_mode = true
+button_group = SubResource("ButtonGroup_afgtr")
 text = "Relajado"
 icon = ExtResource("5_afgtr")
 expand_icon = true
@@ -158,6 +162,8 @@ anchor_right = 0.95000005
 anchor_bottom = 0.708
 offset_bottom = 0.06399536
 toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_afgtr")
 text = "Tactico"
 icon = ExtResource("6_ako68")
 
@@ -171,6 +177,7 @@ anchor_bottom = 0.95800006
 offset_top = -1.5258789e-05
 offset_bottom = 0.06399536
 toggle_mode = true
+button_group = SubResource("ButtonGroup_afgtr")
 text = "Agresivo"
 icon = ExtResource("7_34s4l")
 
@@ -627,5 +634,8 @@ text = "Continuar"
 [connection signal="pressed" from="CanvasLayer/Controles/ButVel0" to="." method="_on_but_vel_0_pressed"]
 [connection signal="pressed" from="CanvasLayer/Controles/ButVel2" to="." method="_on_but_vel_2_pressed"]
 [connection signal="pressed" from="CanvasLayer/Controles/ButBoxes" to="." method="_on_but_boxes_pressed"]
+[connection signal="pressed" from="CanvasLayer/Controles/PanAgresion/ButRelajado" to="." method="_on_but_relajado_pressed"]
+[connection signal="pressed" from="CanvasLayer/Controles/PanAgresion/ButTactico" to="." method="_on_but_tactico_pressed"]
+[connection signal="pressed" from="CanvasLayer/Controles/PanAgresion/ButAgresivo" to="." method="_on_but_agresivo_pressed"]
 [connection signal="pressed" from="CanvasIntro/Panel/ButComenzar" to="." method="_on_but_comenzar_pressed"]
 [connection signal="pressed" from="CanvasResultados/ButContinuar" to="." method="_on_but_continuar_pressed"]

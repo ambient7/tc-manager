@@ -26,6 +26,7 @@ const MEDAL_2_ND = preload("uid://bt8vcyd61xn5y")
 const MEDAL_3_RD = preload("uid://dkcofp44rvygq")
 const FLAG_CHECKERED = preload("uid://p5s3nsi4vfff")
 const BADGE = preload("uid://bjoi1nyx4euar")
+const FROWNING_FACE = preload("uid://mi728jxkntw4")
 
 
 @onready var simulador = $Simulador
@@ -40,6 +41,9 @@ const BADGE = preload("uid://bjoi1nyx4euar")
 @onready var ico_pendiente: TextureRect = $CanvasLayer/Controles/ButBoxes/IcoPendiente
 @onready var ico_boxes: TextureRect = $CanvasLayer/Controles/ButBoxes/IcoBoxes
 @onready var progress_ruedas: ProgressBar = $CanvasLayer/PanDesgaste/ProgressRuedas
+@onready var but_relajado: Button = $CanvasLayer/Controles/PanAgresion/ButRelajado
+@onready var but_tactico: Button = $CanvasLayer/Controles/PanAgresion/ButTactico
+@onready var but_agresivo: Button = $CanvasLayer/Controles/PanAgresion/ButAgresivo
 
 
 @onready var but_comenzar: Button = $CanvasIntro/Panel/ButComenzar
@@ -188,11 +192,16 @@ func check_comenzar():
 	else:
 		but_comenzar.disabled = true
 
+func _habilitar_ui():
+	but_boxes.disabled = false
+
 
 func preparaciones():
+	simulador.carrera_comenzada.connect(_habilitar_ui)
 	simulador.progreso_actualizado.connect(_on_progreso_actualizado)
 	simulador.carrera_terminada.connect(terminar)
 	simulador.ruedas_gastadas.connect(actualizar_vida_ruedas)
+	
 	
 	sub_viewport_container.add_child(pista)
 	# Crear un sprite por cada piloto
@@ -244,7 +253,12 @@ func _lista_posiciones(posiciones):
 	for p in posiciones:
 		var item_posicion = ITEM_POSICION.instantiate()
 		var estado: int
-		if p.termino == true:
+		
+		if p.dnf:
+			estado = 4
+		elif p.accidentado:
+			estado = 3
+		elif p.termino == true and not p.accidentado:
 			estado = 1
 		elif p.en_boxes:
 			estado = 2
@@ -304,6 +318,11 @@ func terminar(ordenados,jugador):
 			texture_resultado.texture = FLAG_CHECKERED
 			rich_posicion.text = "[font_size=30][b]Puesto " + str(posicion_jugador)  + "[/b][/font_size]"
 	
+	if jugador.dnf:
+		premio_final = 0
+		texture_resultado.texture = FROWNING_FACE
+		rich_posicion.text = "[font_size=30][b]No terminó[/b][/font_size]"
+	
 	rich_nombre.text = jugador.piloto.nombre + " " + jugador.piloto.apellido
 	
 	var texto = "[ul]
@@ -341,4 +360,17 @@ func _on_but_comenzar_pressed() -> void:
 
 
 func _on_but_continuar_pressed() -> void:
+	carrera_terminada.emit()
 	queue_free()
+
+
+func _on_but_relajado_pressed() -> void:
+	simulador.set_estilo_jugador(Piloto.EstiloConduccion.RELAJADO)
+
+
+func _on_but_tactico_pressed() -> void:
+	simulador.set_estilo_jugador(Piloto.EstiloConduccion.TACTICO)
+
+
+func _on_but_agresivo_pressed() -> void:
+	simulador.set_estilo_jugador(Piloto.EstiloConduccion.AGRESIVO)
