@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_cajqq")
-velocidad_maxima = 350
-aceleracion = 60
+velocidad_maxima = 380
+aceleracion = 100
 metadata/_custom_type_script = "uid://b7vvtyortulwo"

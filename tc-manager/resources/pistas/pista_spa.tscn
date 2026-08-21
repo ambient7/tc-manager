@@ -17,6 +17,7 @@ longitud = 223
 velocidad_max = 80
 habilidad_requerida = 70
 angulo = 1
+aceleracion_requerida = 80
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_l6wmm"]
@@ -32,6 +33,7 @@ longitud = 250
 velocidad_max = 290
 habilidad_requerida = 20
 angulo = 3
+aceleracion_requerida = 290
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_cf5c5"]
@@ -47,6 +49,7 @@ longitud = 150
 velocidad_max = 150
 habilidad_requerida = 70
 angulo = 2
+aceleracion_requerida = 150
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_dwirt"]
@@ -56,6 +59,7 @@ longitud = 244
 velocidad_max = 185
 habilidad_requerida = 70
 angulo = 2
+aceleracion_requerida = 185
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_nyuxl"]
@@ -71,6 +75,7 @@ longitud = 263
 velocidad_max = 90
 habilidad_requerida = 50
 angulo = 2
+aceleracion_requerida = 90
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_mjeq4"]
@@ -86,6 +91,7 @@ longitud = 302
 velocidad_max = 285
 habilidad_requerida = 40
 angulo = 3
+aceleracion_requerida = 285
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_2q6c2"]
@@ -101,6 +107,7 @@ longitud = 381
 velocidad_max = 170
 habilidad_requerida = 65
 angulo = 3
+aceleracion_requerida = 170
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_25ax6"]
@@ -116,6 +123,7 @@ longitud = 113
 velocidad_max = 170
 habilidad_requerida = 45
 angulo = 3
+aceleracion_requerida = 170
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_bab0c"]
@@ -131,6 +139,7 @@ longitud = 216
 velocidad_max = 235
 habilidad_requerida = 20
 angulo = 3
+aceleracion_requerida = 235
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_3spde"]
@@ -146,6 +155,7 @@ longitud = 355
 velocidad_max = 290
 habilidad_requerida = 10
 angulo = 3
+aceleracion_requerida = 290
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_d2wid"]
@@ -161,6 +171,7 @@ longitud = 171
 velocidad_max = 70
 habilidad_requerida = 90
 angulo = 1
+aceleracion_requerida = 70
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_265g6"]
