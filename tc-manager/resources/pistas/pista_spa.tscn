@@ -7,122 +7,166 @@
 [sub_resource type="Resource" id="Resource_c8cyj"]
 script = ExtResource("2_nyuxl")
 longitud = 371
+velocidad_max = 295
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_wpfsv"]
 script = ExtResource("2_nyuxl")
 tipo = 1
 longitud = 223
+velocidad_max = 80
+habilidad_requerida = 70
+angulo = 1
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_l6wmm"]
 script = ExtResource("2_nyuxl")
 longitud = 520
+velocidad_max = 290
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_pxm3p"]
 script = ExtResource("2_nyuxl")
 tipo = 1
 longitud = 250
+velocidad_max = 290
+habilidad_requerida = 20
+angulo = 3
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_cf5c5"]
 script = ExtResource("2_nyuxl")
 longitud = 1046
+velocidad_max = 330
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_c0o48"]
 script = ExtResource("2_nyuxl")
 tipo = 1
 longitud = 150
+velocidad_max = 150
+habilidad_requerida = 70
+angulo = 2
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_dwirt"]
 script = ExtResource("2_nyuxl")
 tipo = 1
 longitud = 244
+velocidad_max = 185
+habilidad_requerida = 70
+angulo = 2
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_nyuxl"]
 script = ExtResource("2_nyuxl")
 longitud = 233
+velocidad_max = 250
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_btubl"]
 script = ExtResource("2_nyuxl")
 tipo = 1
 longitud = 263
+velocidad_max = 90
+habilidad_requerida = 50
+angulo = 2
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_mjeq4"]
 script = ExtResource("2_nyuxl")
 longitud = 619
+velocidad_max = 290
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_eyfwe"]
 script = ExtResource("2_nyuxl")
 tipo = 1
 longitud = 302
+velocidad_max = 285
+habilidad_requerida = 40
+angulo = 3
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_2q6c2"]
 script = ExtResource("2_nyuxl")
 longitud = 236
+velocidad_max = 295
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_x12i1"]
 script = ExtResource("2_nyuxl")
 tipo = 1
 longitud = 381
+velocidad_max = 170
+habilidad_requerida = 65
+angulo = 3
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_25ax6"]
 script = ExtResource("2_nyuxl")
 longitud = 126
+velocidad_max = 220
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_p8pgw"]
 script = ExtResource("2_nyuxl")
 tipo = 1
 longitud = 113
+velocidad_max = 170
+habilidad_requerida = 45
+angulo = 3
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_bab0c"]
 script = ExtResource("2_nyuxl")
 longitud = 79
+velocidad_max = 220
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_cbgce"]
 script = ExtResource("2_nyuxl")
 tipo = 1
 longitud = 216
+velocidad_max = 235
+habilidad_requerida = 20
+angulo = 3
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_3spde"]
 script = ExtResource("2_nyuxl")
 longitud = 699
+velocidad_max = 310
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_7w2gi"]
 script = ExtResource("2_nyuxl")
 tipo = 1
 longitud = 355
+velocidad_max = 290
+habilidad_requerida = 10
+angulo = 3
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_d2wid"]
 script = ExtResource("2_nyuxl")
 longitud = 319
+velocidad_max = 300
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_n07im"]
 script = ExtResource("2_nyuxl")
 tipo = 1
 longitud = 171
+velocidad_max = 70
+habilidad_requerida = 90
+angulo = 1
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Resource" id="Resource_265g6"]
 script = ExtResource("2_nyuxl")
 longitud = 88
+velocidad_max = 250
 metadata/_custom_type_script = "uid://d4hrjks6xc051"
 
 [sub_resource type="Curve2D" id="Curve2D_nyuxl"]
@@ -133,10 +177,11 @@ point_count = 59
 
 [node name="PistaSpa" unique_id=85885368 node_paths=PackedStringArray("path") instance=ExtResource("1_ktm44")]
 nombre_pista = "Spa Francorchamps"
+vueltas = 10
 longitud_total = 7004
+boxes = 6964
 segmentos = Array[ExtResource("2_nyuxl")]([SubResource("Resource_c8cyj"), SubResource("Resource_wpfsv"), SubResource("Resource_l6wmm"), SubResource("Resource_pxm3p"), SubResource("Resource_cf5c5"), SubResource("Resource_c0o48"), SubResource("Resource_dwirt"), SubResource("Resource_nyuxl"), SubResource("Resource_btubl"), SubResource("Resource_mjeq4"), SubResource("Resource_eyfwe"), SubResource("Resource_2q6c2"), SubResource("Resource_x12i1"), SubResource("Resource_25ax6"), SubResource("Resource_p8pgw"), SubResource("Resource_bab0c"), SubResource("Resource_cbgce"), SubResource("Resource_3spde"), SubResource("Resource_7w2gi"), SubResource("Resource_d2wid"), SubResource("Resource_n07im"), SubResource("Resource_265g6")])
 path = NodePath("Path2D")
-debug_segmentos = true
 
 [node name="SpriteEjemplo" parent="." index="0" unique_id=551060779]
 position = Vector2(400, 288)
