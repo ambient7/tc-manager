@@ -50,11 +50,14 @@ point_count = 8
 
 [node name="PistaBase" type="Node2D" unique_id=85885368 node_paths=PackedStringArray("path")]
 script = ExtResource("1_cdajn")
+longitud_total = 862
+boxes = 5
+boxes_salida = 10
 segmentos = Array[ExtResource("2_if5lg")]([SubResource("Resource_yhlxf"), SubResource("Resource_if5lg"), SubResource("Resource_moxts"), SubResource("Resource_2xhuj"), SubResource("Resource_ofkpr")])
 path = NodePath("PathEjemplo")
 metadata/_custom_type_script = "uid://q04mgxbrpcrq"
 
-[node name="SpriteEjemplo" type="Sprite2D" parent="." unique_id=551060779]
+[node name="SpritePista" type="Sprite2D" parent="." unique_id=551060779]
 position = Vector2(320, 240)
 scale = Vector2(2.5, 2.125)
 texture = ExtResource("2_ev6bc")
@@ -106,3 +109,5 @@ grow_vertical = 2
 
 [node name="Camera2D" type="Camera2D" parent="SubViewport" unique_id=465233679]
 anchor_mode = 0
+
+[node name="Dibujador" type="Node2D" parent="." unique_id=2075937870]

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bqo16qpj3um6f" path="res://scn/ventanas/carrera/pista_base.tscn" id="1_ktm44"]
 [ext_resource type="Texture2D" uid="uid://bmo8hovrsmvfn" path="res://assets/pistas/Circuit_de_Spa-Francorchamps.webp" id="2_c8cyj"]
 [ext_resource type="Script" uid="uid://d4hrjks6xc051" path="res://scripts/carrera/segmento_pista.gd" id="2_nyuxl"]
+[ext_resource type="Script" uid="uid://dinhh2yiuthqq" path="res://scripts/carrera/dibujador.gd" id="4_nyuxl"]
 
 [sub_resource type="Resource" id="Resource_c8cyj"]
 script = ExtResource("2_nyuxl")
@@ -193,8 +194,9 @@ longitud_total = 7004
 boxes = 6964
 segmentos = Array[ExtResource("2_nyuxl")]([SubResource("Resource_c8cyj"), SubResource("Resource_wpfsv"), SubResource("Resource_l6wmm"), SubResource("Resource_pxm3p"), SubResource("Resource_cf5c5"), SubResource("Resource_c0o48"), SubResource("Resource_dwirt"), SubResource("Resource_nyuxl"), SubResource("Resource_btubl"), SubResource("Resource_mjeq4"), SubResource("Resource_eyfwe"), SubResource("Resource_2q6c2"), SubResource("Resource_x12i1"), SubResource("Resource_25ax6"), SubResource("Resource_p8pgw"), SubResource("Resource_bab0c"), SubResource("Resource_cbgce"), SubResource("Resource_3spde"), SubResource("Resource_7w2gi"), SubResource("Resource_d2wid"), SubResource("Resource_n07im"), SubResource("Resource_265g6")])
 path = NodePath("Path2D")
+debug_segmentos = true
 
-[node name="SpriteEjemplo" parent="." index="0" unique_id=551060779]
+[node name="SpritePista" parent="." index="0" unique_id=551060779]
 position = Vector2(400, 288)
 scale = Vector2(0.21323532, 0.18125007)
 texture = ExtResource("2_c8cyj")
@@ -206,3 +208,6 @@ visible = false
 position = Vector2(400.00003, 288)
 scale = Vector2(0.21323532, 0.18125007)
 curve = SubResource("Curve2D_nyuxl")
+
+[node name="Dibujador" parent="." index="7" unique_id=2075937870]
+script = ExtResource("4_nyuxl")
