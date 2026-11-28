@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://drtc3q7txlvdx"]
+
+[ext_resource type="Script" uid="uid://cqsgc0qnkwab5" path="res://scn/ventanas/carrera_custom.gd" id="1_2ddba"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ddba"]
+bg_color = Color(0.14767182, 0.14767182, 0.14767176, 1)
+
+[node name="CarreraCustom" type="Control" unique_id=1899187620]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2ddba")
+
+[node name="Panel" type="Panel" parent="." unique_id=1339629583]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ddba")
+
+[node name="LabTitulo" type="Label" parent="." unique_id=127731447]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 24.0
+offset_right = 135.0
+offset_bottom = 47.0
+text = "CARRERA"
+
+[node name="SpinPremio" type="SpinBox" parent="." unique_id=1240431712]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 128.0
+offset_right = 208.0
+offset_bottom = 159.0
+min_value = 100.0
+max_value = 99999999.0
+step = 100.0
+value = 100.0
+rounded = true
+
+[node name="LabelPremio" type="Label" parent="." unique_id=1492036737]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 96.0
+offset_right = 104.0
+offset_bottom = 119.0
+text = "Premio"
+
+[node name="LabelPistas" type="Label" parent="." unique_id=814694872]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 96.0
+offset_right = 274.0
+offset_bottom = 119.0
+text = "Pistas:"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2047817753]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 128.0
+offset_right = 768.0
+offset_bottom = 576.0
+
+[node name="PistasContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1320523388]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ButComenzar" type="Button" parent="." unique_id=1191985075]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 16.0
+offset_right = 768.0
+offset_bottom = 80.0
+disabled = true
+text = "COMENZAR"
+
+[node name="LabelPistaSeleccionada" type="Label" parent="." unique_id=1896346607]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 24.0
+offset_right = 330.0
+offset_bottom = 47.0
+text = "ELEGIR PISTA"
+
+[node name="ButCancelar" type="Button" parent="." unique_id=876883230]
+layout_mode = 0
+offset_left = 472.0
+offset_top = 16.0
+offset_right = 552.0
+offset_bottom = 64.0
+text = "Cancelar"
+
+[connection signal="pressed" from="ButComenzar" to="." method="_on_but_comenzar_pressed"]
+[connection signal="pressed" from="ButCancelar" to="." method="_on_but_cancelar_pressed"]

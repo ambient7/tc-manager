@@ -14,7 +14,6 @@ enum TIPO { RECTA, CURVA }
 	set(value):
 		longitud = value
 		emit_changed()
-		print("1) setter longitud ejecutado: ", value)
 		
 @export var velocidad_max: int         # límite del segmento
 @export_group("Curvas")

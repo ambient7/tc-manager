@@ -14,7 +14,7 @@ func ingresarPiloto(pilotoIngresado):
 	label_nombre.text = str(pilotoIngresado.nombre + " " + pilotoIngresado.apellido)
 	label_habilidad.text = "Habilidad: " + str(piloto.habilidad)
 	label_salario.text = "Salario: $" + str(piloto.salario)
-	label_experiencia.text = "Experiencia: " + str(piloto.habilidad)
+	label_experiencia.text = "Experiencia: " + str(piloto.experiencia)
 	if piloto.estado != Piloto.ESTADO_PILOTO.DISPONIBLE:
 		ico_ocupado.visible = true
 		but_despedir.disabled = true

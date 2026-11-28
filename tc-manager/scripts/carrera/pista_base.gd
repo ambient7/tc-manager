@@ -45,12 +45,10 @@ func _ready() -> void:
 	var ratio = fmod(boxes, longitud_sim) / longitud_sim
 	var posicion_local = path.curve.sample_baked(ratio * longitud_path)
 
-	print("Entrada: " , path.to_global(posicion_local))
 	
 	ratio = fmod(boxes_salida, longitud_sim) / longitud_sim
 	posicion_local = path.curve.sample_baked(ratio * longitud_path)
 	
-	print("Salida: " , path.to_global(posicion_local))
 	
 	if dibujador:
 		dibujador.queue_redraw()
@@ -58,11 +56,9 @@ func _ready() -> void:
 func _conectar_señales_segmentos():
 	for s in segmentos:
 		if s and not s.changed.is_connected(_actualizar_dibujo):
-			print("2) conectando señal de: ", s)
 			s.changed.connect(_actualizar_dibujo)
 
 func _actualizar_dibujo():
-	print("3) _actualizar_dibujo llamado")
 	if dibujador:
 		dibujador.queue_redraw()
 
@@ -91,7 +87,6 @@ func _dibujar_segmentos_original():
 				var total = 0.0
 				for s in segmentos: 
 					total += s.longitud
-				print(total)
 			sprite.position = path.to_global(posicion_local)
 			metro += 1
 
@@ -111,7 +106,7 @@ func get_segmento_en(ubicacion_metros: float) -> SegmentoPista:
 		acumulado += s.longitud
 		if ubicacion_metros <= acumulado:
 			return s
-	return null  # fallback al último
+	return segmentos.back() if not segmentos.is_empty() else null  # fallback al último
 
 func progreso_a_posicion(metros: float) -> Vector2:
 	var longitud_path = path.curve.get_baked_length()

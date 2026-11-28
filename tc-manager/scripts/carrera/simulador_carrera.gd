@@ -105,19 +105,58 @@ func carrera_ejemplo(p) -> void:
 
 	iniciar(p,participantes,len(participantes) - 1)
 
+const RUTA_AUTOS = "res://resources/autitardos/"
+var autos_rivales: Array[Auto] = []
+
+# Los rivales usan autos del catálogo (los mismos que se venden en la tienda),
+# así la parrilla es mezclada y el jugador con un auto barato puede competir.
+func _cargar_autos_rivales() -> void:
+	autos_rivales.clear()
+	var dir = DirAccess.open(RUTA_AUTOS)
+	if not dir:
+		push_error("No se pudo abrir " + RUTA_AUTOS)
+		return
+	dir.list_dir_begin()
+	var nombre_archivo = dir.get_next()
+	while nombre_archivo != "":
+		if not dir.current_is_dir() and not nombre_archivo.begins_with("."):
+			# En el juego exportado los recursos aparecen como ".tres.remap"
+			var limpio = nombre_archivo.trim_suffix(".remap")
+			if limpio.ends_with(".tres") or limpio.ends_with(".res"):
+				var recurso = load(RUTA_AUTOS.path_join(limpio))
+				if recurso is Auto and not autos_rivales.has(recurso):
+					autos_rivales.append(recurso)
+		nombre_archivo = dir.get_next()
+	dir.list_dir_end()
+
+func _auto_rival() -> Auto:
+	if autos_rivales.is_empty():
+		_cargar_autos_rivales()
+	var base: Auto = WHATSAPP_CAR
+	if not autos_rivales.is_empty():
+		base = autos_rivales.pick_random()
+	var auto_instancia: Auto = base.duplicate(true)
+	auto_instancia.ruedas = base.ruedas.duplicate(true)
+	auto_instancia.motor = base.motor.duplicate(true)
+	auto_instancia.ruedas.restaurar()
+	return auto_instancia
+
 func carrera(p:PistaBase,mec:Array[Mecanico], pilotojug:Piloto, autojug:Auto) -> void:
 	var cantidad_corredores = 19
 	var participantes: Array[Dictionary]
 	for c in cantidad_corredores:
 		var mecanicosgen: Array[Mecanico] = []
-		var auto_instancia = WHATSAPP_CAR.duplicate(true)
-		auto_instancia.ruedas = auto_instancia.ruedas.duplicate(true)
-		auto_instancia.motor = auto_instancia.motor.duplicate(true)
+		var auto_instancia = _auto_rival()
 		
 		participantes.append({"piloto":Juego.generar_piloto_simple(), "auto": auto_instancia, "mecanicos":mecanicosgen})
-		print("ruedas id: ", auto_instancia.ruedas.get_instance_id())
 		
-	participantes.append({"piloto":pilotojug, "auto": autojug, "mecanicos":mec})
+	# El auto del jugador se copia para no modificar el recurso original
+	# (si no, el desgaste pasaba a la carrera siguiente y a los rivales)
+	var auto_jugador: Auto = autojug.duplicate(true)
+	auto_jugador.ruedas = autojug.ruedas.duplicate(true)
+	auto_jugador.motor = autojug.motor.duplicate(true)
+	auto_jugador.ruedas.restaurar()
+	participantes.append({"piloto":pilotojug, "auto": auto_jugador, "mecanicos":mec})
 
 	iniciar(p,participantes,len(participantes) - 1)
 
@@ -201,7 +240,6 @@ func _process(delta: float) -> void:
 func _calcular_tiempo_pit_stop(estado: EstadoPilotoCarrera) -> float:
 	var crew = estado.mecanicos_asignados
 	if crew.is_empty():
-		print("BOXES TIEMPO BASE")
 		return TIEMPO_PIT_STOP_BASE * MODIFICADOR_SIN_MECANICO
 		
 	var suma_habilidad = 0
@@ -215,7 +253,6 @@ func _calcular_tiempo_pit_stop(estado: EstadoPilotoCarrera) -> float:
 	var tamaño = clamp(crew.size(), 1, TAMAÑO_CREW_MAXIMO)
 	var factor_tamaño = FACTORES_TAMAÑO_CREW.get(tamaño, 1.0)
 	
-	print("BOXES " + str(TIEMPO_PIT_STOP_BASE * factor_habilidad * factor_tamaño))
 	return TIEMPO_PIT_STOP_BASE * factor_habilidad * factor_tamaño
 
 
@@ -278,11 +315,6 @@ func entrar_boxes(estado: EstadoPilotoCarrera) -> void:
 	estado.en_boxes = true
 	estado.entrar_a_boxes = false 
 	estado.tiempo_restante_boxes = _calcular_tiempo_pit_stop(estado)
-	print("%s - vuelta %d - vida ruedas: %.1f%% EN BOXES" % [
-			estado.piloto.apellido, 
-			estado.vuelta_actual, 
-			estado.auto_data.ruedas.porcentaje_vida() * 100
-		])
 
 func _avanzar_estado(estado: EstadoPilotoCarrera, dt: float, longitud_pista: float) -> void:
 	var metros_en_vuelta = estado.progreso_en_vuelta_actual(longitud_pista)
@@ -341,6 +373,8 @@ func _aplicar_desgaste(estado: EstadoPilotoCarrera, segmento: SegmentoPista, met
 				factor = FACTOR_DESGASTE_CURVA - 0.5
 			3:
 				factor = FACTOR_DESGASTE_CURVA - 0.1
+			_:
+				factor = FACTOR_DESGASTE_CURVA
 		
 	factor *= FACTOR_DESGASTE_ESTILO[estado.estilo]
 	estado.auto_data.ruedas.aplicar_desgaste(km, factor)
@@ -350,11 +384,6 @@ func _chequear_nueva_vuelta(estado: EstadoPilotoCarrera, longitud_pista: float) 
 	if vuelta_calculada > estado.vuelta_actual:
 		estado.vuelta_actual = vuelta_calculada
 		vuelta_completada.emit(estado)
-		print("%s - vuelta %d - vida ruedas: %.1f%%" % [
-				estado.piloto.apellido, 
-				estado.vuelta_actual, 
-				estado.auto_data.ruedas.porcentaje_vida() * 100
-			])
 
 func _chequear_rebases() -> void:
 	for i in estados.size():
@@ -492,7 +521,6 @@ func _chequear_riesgo_rebase(atacante: EstadoPilotoCarrera, defensor: EstadoPilo
 
 func _provocar_accidente(estado: EstadoPilotoCarrera, gravedad: GravedadAccidente) -> void:
 	accidente_ocurrido.emit(estado, gravedad)
-	print("ACCIDENTE - " + estado.piloto.nombre + " - " + str(gravedad))
 	match gravedad:
 		GravedadAccidente.LEVE:
 			var perdida_tiempo = randf_range(PENALIZACION_LEVE_SEGUNDOS.x, PENALIZACION_LEVE_SEGUNDOS.y)

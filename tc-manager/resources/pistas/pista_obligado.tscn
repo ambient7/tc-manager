@@ -155,7 +155,7 @@ _data = {
 point_count = 4
 
 [node name="PistaObligado" unique_id=85885368 node_paths=PackedStringArray("path", "path_boxes") instance=ExtResource("1_pdc0i")]
-nombre_pista = "Obligado"
+nombre_pista = "PRUEBA"
 vueltas = 40
 boxes = 75
 boxes_salida = 250
@@ -163,7 +163,7 @@ segmentos = Array[ExtResource("2_661nm")]([SubResource("Resource_661nm"), SubRes
 path = NodePath("Path2D")
 path_boxes = NodePath("PathBoxes")
 
-[node name="SpriteEjemplo" parent="." index="0" unique_id=551060779]
+[node name="SpritePista" parent="." index="0" unique_id=551060779]
 visible = false
 
 [node name="Sprite2D2" type="Sprite2D" parent="." index="2" unique_id=1918826065]

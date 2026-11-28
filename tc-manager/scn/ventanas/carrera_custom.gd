@@ -39,7 +39,6 @@ func _seleccionar_pista(pistabut):
 	
 	but_comenzar.disabled = false
 	pista_seleccionada = pistabut
-	print(pista_seleccionada.nombre_pista)
 	label_pista_seleccionada.text = pista_seleccionada.nombre_pista
 
 func _cargar_pistas_todas():
@@ -72,8 +71,6 @@ func _cargar_pistas_todas():
 		
 	dir.list_dir_end()
 	
-	for p in pistas_todas:
-		print(p.nombre_pista)
 
 
 func _on_but_comenzar_pressed() -> void:

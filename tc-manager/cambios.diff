@@ -1,0 +1,275 @@
+--- orig/scripts/juego.gd	2026-11-26 15:50:30.460423354 +0000
++++ tc/tc-manager/scripts/juego.gd	2026-11-26 15:51:17.267579514 +0000
+@@ -1,5 +1,9 @@
+ extends Node
+ 
++# Parámetros de balance de la tienda de pilotos
++const ESCALA_HABILIDAD_TIENDA = 10      # habilidad máxima = calidad del equipo * este valor
++const SALARIO_POR_HABILIDAD_TIENDA = 200
++
+ var equipo: Equipo
+ var diaActual: int = 1
+ var pilotosDisponibles: Array[Piloto] = []
+@@ -100,9 +104,10 @@
+ 	else:
+ 		p.apellido = generar_apellido() + " " + generar_apellido()
+ 	
+-	p.habilidad = randi_range(1, equipo.calidad)
++	p.habilidad = randi_range(1, equipo.calidad * ESCALA_HABILIDAD_TIENDA)
++	p.experiencia = randi_range(1, 100)
+ 	p.agresividad = randi_range(20, 80)
+-	p.salario = p.habilidad * 1000
++	p.salario = p.habilidad * SALARIO_POR_HABILIDAD_TIENDA
+ 	p.contratado = true
+ 	p.estado = "DISPONIBLE"
+ 	pilotosDisponibles.append(p)
+--- orig/scripts/carrera/simulador_carrera.gd	2026-11-26 15:50:30.460326366 +0000
++++ tc/tc-manager/scripts/carrera/simulador_carrera.gd	2026-11-27 17:00:16.951532932 +0000
+@@ -105,19 +105,58 @@
+ 
+ 	iniciar(p,participantes,len(participantes) - 1)
+ 
++const RUTA_AUTOS = "res://resources/autitardos/"
++var autos_rivales: Array[Auto] = []
++
++# Los rivales usan autos del catálogo (los mismos que se venden en la tienda),
++# así la parrilla es mezclada y el jugador con un auto barato puede competir.
++func _cargar_autos_rivales() -> void:
++	autos_rivales.clear()
++	var dir = DirAccess.open(RUTA_AUTOS)
++	if not dir:
++		push_error("No se pudo abrir " + RUTA_AUTOS)
++		return
++	dir.list_dir_begin()
++	var nombre_archivo = dir.get_next()
++	while nombre_archivo != "":
++		if not dir.current_is_dir() and not nombre_archivo.begins_with("."):
++			# En el juego exportado los recursos aparecen como ".tres.remap"
++			var limpio = nombre_archivo.trim_suffix(".remap")
++			if limpio.ends_with(".tres") or limpio.ends_with(".res"):
++				var recurso = load(RUTA_AUTOS.path_join(limpio))
++				if recurso is Auto and not autos_rivales.has(recurso):
++					autos_rivales.append(recurso)
++		nombre_archivo = dir.get_next()
++	dir.list_dir_end()
++
++func _auto_rival() -> Auto:
++	if autos_rivales.is_empty():
++		_cargar_autos_rivales()
++	var base: Auto = WHATSAPP_CAR
++	if not autos_rivales.is_empty():
++		base = autos_rivales.pick_random()
++	var auto_instancia: Auto = base.duplicate(true)
++	auto_instancia.ruedas = base.ruedas.duplicate(true)
++	auto_instancia.motor = base.motor.duplicate(true)
++	auto_instancia.ruedas.restaurar()
++	return auto_instancia
++
+ func carrera(p:PistaBase,mec:Array[Mecanico], pilotojug:Piloto, autojug:Auto) -> void:
+ 	var cantidad_corredores = 19
+ 	var participantes: Array[Dictionary]
+ 	for c in cantidad_corredores:
+ 		var mecanicosgen: Array[Mecanico] = []
+-		var auto_instancia = WHATSAPP_CAR.duplicate(true)
+-		auto_instancia.ruedas = auto_instancia.ruedas.duplicate(true)
+-		auto_instancia.motor = auto_instancia.motor.duplicate(true)
++		var auto_instancia = _auto_rival()
+ 		
+ 		participantes.append({"piloto":Juego.generar_piloto_simple(), "auto": auto_instancia, "mecanicos":mecanicosgen})
+-		print("ruedas id: ", auto_instancia.ruedas.get_instance_id())
+ 		
+-	participantes.append({"piloto":pilotojug, "auto": autojug, "mecanicos":mec})
++	# El auto del jugador se copia para no modificar el recurso original
++	# (si no, el desgaste pasaba a la carrera siguiente y a los rivales)
++	var auto_jugador: Auto = autojug.duplicate(true)
++	auto_jugador.ruedas = autojug.ruedas.duplicate(true)
++	auto_jugador.motor = autojug.motor.duplicate(true)
++	auto_jugador.ruedas.restaurar()
++	participantes.append({"piloto":pilotojug, "auto": auto_jugador, "mecanicos":mec})
+ 
+ 	iniciar(p,participantes,len(participantes) - 1)
+ 
+@@ -201,7 +240,6 @@
+ func _calcular_tiempo_pit_stop(estado: EstadoPilotoCarrera) -> float:
+ 	var crew = estado.mecanicos_asignados
+ 	if crew.is_empty():
+-		print("BOXES TIEMPO BASE")
+ 		return TIEMPO_PIT_STOP_BASE * MODIFICADOR_SIN_MECANICO
+ 		
+ 	var suma_habilidad = 0
+@@ -215,7 +253,6 @@
+ 	var tamaño = clamp(crew.size(), 1, TAMAÑO_CREW_MAXIMO)
+ 	var factor_tamaño = FACTORES_TAMAÑO_CREW.get(tamaño, 1.0)
+ 	
+-	print("BOXES " + str(TIEMPO_PIT_STOP_BASE * factor_habilidad * factor_tamaño))
+ 	return TIEMPO_PIT_STOP_BASE * factor_habilidad * factor_tamaño
+ 
+ 
+@@ -278,11 +315,6 @@
+ 	estado.en_boxes = true
+ 	estado.entrar_a_boxes = false 
+ 	estado.tiempo_restante_boxes = _calcular_tiempo_pit_stop(estado)
+-	print("%s - vuelta %d - vida ruedas: %.1f%% EN BOXES" % [
+-			estado.piloto.apellido, 
+-			estado.vuelta_actual, 
+-			estado.auto_data.ruedas.porcentaje_vida() * 100
+-		])
+ 
+ func _avanzar_estado(estado: EstadoPilotoCarrera, dt: float, longitud_pista: float) -> void:
+ 	var metros_en_vuelta = estado.progreso_en_vuelta_actual(longitud_pista)
+@@ -341,6 +373,8 @@
+ 				factor = FACTOR_DESGASTE_CURVA - 0.5
+ 			3:
+ 				factor = FACTOR_DESGASTE_CURVA - 0.1
++			_:
++				factor = FACTOR_DESGASTE_CURVA
+ 		
+ 	factor *= FACTOR_DESGASTE_ESTILO[estado.estilo]
+ 	estado.auto_data.ruedas.aplicar_desgaste(km, factor)
+@@ -350,11 +384,6 @@
+ 	if vuelta_calculada > estado.vuelta_actual:
+ 		estado.vuelta_actual = vuelta_calculada
+ 		vuelta_completada.emit(estado)
+-		print("%s - vuelta %d - vida ruedas: %.1f%%" % [
+-				estado.piloto.apellido, 
+-				estado.vuelta_actual, 
+-				estado.auto_data.ruedas.porcentaje_vida() * 100
+-			])
+ 
+ func _chequear_rebases() -> void:
+ 	for i in estados.size():
+@@ -492,7 +521,6 @@
+ 
+ func _provocar_accidente(estado: EstadoPilotoCarrera, gravedad: GravedadAccidente) -> void:
+ 	accidente_ocurrido.emit(estado, gravedad)
+-	print("ACCIDENTE - " + estado.piloto.nombre + " - " + str(gravedad))
+ 	match gravedad:
+ 		GravedadAccidente.LEVE:
+ 			var perdida_tiempo = randf_range(PENALIZACION_LEVE_SEGUNDOS.x, PENALIZACION_LEVE_SEGUNDOS.y)
+--- orig/scripts/carrera/pista_base.gd	2026-11-26 15:50:30.460209755 +0000
++++ tc/tc-manager/scripts/carrera/pista_base.gd	2026-11-26 15:51:17.267459532 +0000
+@@ -45,12 +45,10 @@
+ 	var ratio = fmod(boxes, longitud_sim) / longitud_sim
+ 	var posicion_local = path.curve.sample_baked(ratio * longitud_path)
+ 
+-	print("Entrada: " , path.to_global(posicion_local))
+ 	
+ 	ratio = fmod(boxes_salida, longitud_sim) / longitud_sim
+ 	posicion_local = path.curve.sample_baked(ratio * longitud_path)
+ 	
+-	print("Salida: " , path.to_global(posicion_local))
+ 	
+ 	if dibujador:
+ 		dibujador.queue_redraw()
+@@ -58,11 +56,9 @@
+ func _conectar_señales_segmentos():
+ 	for s in segmentos:
+ 		if s and not s.changed.is_connected(_actualizar_dibujo):
+-			print("2) conectando señal de: ", s)
+ 			s.changed.connect(_actualizar_dibujo)
+ 
+ func _actualizar_dibujo():
+-	print("3) _actualizar_dibujo llamado")
+ 	if dibujador:
+ 		dibujador.queue_redraw()
+ 
+@@ -91,7 +87,6 @@
+ 				var total = 0.0
+ 				for s in segmentos: 
+ 					total += s.longitud
+-				print(total)
+ 			sprite.position = path.to_global(posicion_local)
+ 			metro += 1
+ 
+@@ -111,7 +106,7 @@
+ 		acumulado += s.longitud
+ 		if ubicacion_metros <= acumulado:
+ 			return s
+-	return null  # fallback al último
++	return segmentos.back() if not segmentos.is_empty() else null  # fallback al último
+ 
+ func progreso_a_posicion(metros: float) -> Vector2:
+ 	var longitud_path = path.curve.get_baked_length()
+--- orig/scripts/carrera/carrera.gd	2026-11-26 15:50:30.459822143 +0000
++++ tc/tc-manager/scripts/carrera/carrera.gd	2026-11-27 17:09:41.585811347 +0000
+@@ -4,17 +4,12 @@
+ 
+ const CAR = preload("uid://bfk75obdq66j6")
+ 
+-const WRENCH = preload("uid://csi6ucctnlhaf")
+-const MCQUEEN = preload("res://assets/311-3115851_rayo-mcqueen-wallpaper-disney-cars-lightning-mcqueen_13percent.png")
+ const CAR_GREEN = preload("uid://cky2517iun4w5")
+ const ITEM_POSICION = preload("uid://cot5eqgor4siu")
+ 
+ const WHATSAPP_CAR = preload("uid://h224g3v14mm2")
+ const CLIO = preload("uid://dn24e1vpgo35x")
+-const PISTA_OBLIGADO = preload("uid://bsit7ymvkqkwk")
+ 
+-const VENTANA_EQUIPO = preload("uid://cq7phlle4mkm6")
+-const MASTER = preload("uid://7r7id01wel28")
+ 
+ 
+ const ITEM_PILOTO_CARRERA = preload("uid://r75t0y5p4pmi")
+@@ -229,7 +224,12 @@
+ func _actualizar_sprites(ordenados) -> void:
+ 	var lider = ordenados[0]
+ 	
+-	label_vueltas.text = "Vuelta %d/%d" % [min(lider.vuelta_actual, pista.vueltas), pista.vueltas]
++	# El contador muestra la vuelta del jugador (antes mostraba la del líder, que con un
++	# auto lento terminaba la carrera mucho antes y dejaba el contador clavado en el máximo)
++	var referencia = simulador.get_estado_jugador()
++	if referencia == null:
++		referencia = lider
++	label_vueltas.text = "Vuelta %d/%d" % [min(referencia.vuelta_actual, pista.vueltas), pista.vueltas]
+ 	
+ 	for estado in simulador.estados:
+ 		var pos = simulador.pista.progreso_a_posicion(estado.progreso_metros)
+@@ -302,7 +302,7 @@
+ 			texture_resultado.texture = MEDAL_1_ST
+ 			rich_posicion.text = "[font_size=30][b]Primer puesto[/b][/font_size]"
+ 		2:
+-			premio_final = premio_total / 1.5
++			premio_final = int(premio_total / 1.5)
+ 			texture_resultado.texture = MEDAL_2_ND
+ 			rich_posicion.text = "[font_size=30][b]Segundo puesto[/b][/font_size]"
+ 		3:
+@@ -332,8 +332,6 @@
+ 	
+ 	Juego.add_dinero(premio_final)
+ 	
+-	print("premio total" + str(premio_total))
+-	print("premio " + str(premio_final))
+ 	
+ func actualizar_vida_ruedas(vida):
+ 	progress_ruedas.value = vida
+--- orig/scripts/ui/elementos/item_piloto_personal.gd	2026-11-26 15:50:30.460946966 +0000
++++ tc/tc-manager/scripts/ui/elementos/item_piloto_personal.gd	2026-11-26 15:51:17.267697039 +0000
+@@ -14,7 +14,7 @@
+ 	label_nombre.text = str(pilotoIngresado.nombre + " " + pilotoIngresado.apellido)
+ 	label_habilidad.text = "Habilidad: " + str(piloto.habilidad)
+ 	label_salario.text = "Salario: $" + str(piloto.salario)
+-	label_experiencia.text = "Experiencia: " + str(piloto.habilidad)
++	label_experiencia.text = "Experiencia: " + str(piloto.experiencia)
+ 	if piloto.estado != Piloto.ESTADO_PILOTO.DISPONIBLE:
+ 		ico_ocupado.visible = true
+ 		but_despedir.disabled = true
+--- orig/scripts/ui/ventana_equipo.gd	2026-11-26 15:50:30.461054975 +0000
++++ tc/tc-manager/scripts/ui/ventana_equipo.gd	2026-11-27 17:00:16.951846524 +0000
+@@ -136,7 +136,7 @@
+ 		if not dir.current_is_dir() and not file_name.begins_with("."):
+ 			# Crucial export fix: skip .import files and load the original file name
+ 			if not file_name.ends_with(".import"):
+-				var full_path = path_autos.path_join(file_name)
++				var full_path = path_autos.path_join(file_name.trim_suffix(".remap"))
+ 				var resource = load(full_path)
+ 				
+ 				if resource:
+@@ -146,8 +146,6 @@
+ 		
+ 	dir.list_dir_end()
+ 	
+-	for a in autos_todos:
+-		print(a.nombre)
+ 	
+ func noticia_divisor():
+ 	var item = SEPARADOR_DIA.instantiate()

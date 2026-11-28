@@ -194,7 +194,6 @@ longitud_total = 7004
 boxes = 6964
 segmentos = Array[ExtResource("2_nyuxl")]([SubResource("Resource_c8cyj"), SubResource("Resource_wpfsv"), SubResource("Resource_l6wmm"), SubResource("Resource_pxm3p"), SubResource("Resource_cf5c5"), SubResource("Resource_c0o48"), SubResource("Resource_dwirt"), SubResource("Resource_nyuxl"), SubResource("Resource_btubl"), SubResource("Resource_mjeq4"), SubResource("Resource_eyfwe"), SubResource("Resource_2q6c2"), SubResource("Resource_x12i1"), SubResource("Resource_25ax6"), SubResource("Resource_p8pgw"), SubResource("Resource_bab0c"), SubResource("Resource_cbgce"), SubResource("Resource_3spde"), SubResource("Resource_7w2gi"), SubResource("Resource_d2wid"), SubResource("Resource_n07im"), SubResource("Resource_265g6")])
 path = NodePath("Path2D")
-debug_segmentos = true
 
 [node name="SpritePista" parent="." index="0" unique_id=551060779]
 position = Vector2(400, 288)

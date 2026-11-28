@@ -4,17 +4,12 @@ extends Control
 
 const CAR = preload("uid://bfk75obdq66j6")
 
-const WRENCH = preload("uid://csi6ucctnlhaf")
-const MCQUEEN = preload("res://assets/311-3115851_rayo-mcqueen-wallpaper-disney-cars-lightning-mcqueen_13percent.png")
 const CAR_GREEN = preload("uid://cky2517iun4w5")
 const ITEM_POSICION = preload("uid://cot5eqgor4siu")
 
 const WHATSAPP_CAR = preload("uid://h224g3v14mm2")
 const CLIO = preload("uid://dn24e1vpgo35x")
-const PISTA_OBLIGADO = preload("uid://bsit7ymvkqkwk")
 
-const VENTANA_EQUIPO = preload("uid://cq7phlle4mkm6")
-const MASTER = preload("uid://7r7id01wel28")
 
 
 const ITEM_PILOTO_CARRERA = preload("uid://r75t0y5p4pmi")
@@ -229,7 +224,12 @@ func _on_progreso_actualizado(estados):
 func _actualizar_sprites(ordenados) -> void:
 	var lider = ordenados[0]
 	
-	label_vueltas.text = "Vuelta %d/%d" % [min(lider.vuelta_actual, pista.vueltas), pista.vueltas]
+	# El contador muestra la vuelta del jugador (antes mostraba la del líder, que con un
+	# auto lento terminaba la carrera mucho antes y dejaba el contador clavado en el máximo)
+	var referencia = simulador.get_estado_jugador()
+	if referencia == null:
+		referencia = lider
+	label_vueltas.text = "Vuelta %d/%d" % [min(referencia.vuelta_actual, pista.vueltas), pista.vueltas]
 	
 	for estado in simulador.estados:
 		var pos = simulador.pista.progreso_a_posicion(estado.progreso_metros)
@@ -302,7 +302,7 @@ func terminar(ordenados,jugador):
 			texture_resultado.texture = MEDAL_1_ST
 			rich_posicion.text = "[font_size=30][b]Primer puesto[/b][/font_size]"
 		2:
-			premio_final = premio_total / 1.5
+			premio_final = int(premio_total / 1.5)
 			texture_resultado.texture = MEDAL_2_ND
 			rich_posicion.text = "[font_size=30][b]Segundo puesto[/b][/font_size]"
 		3:
@@ -332,8 +332,6 @@ func terminar(ordenados,jugador):
 	
 	Juego.add_dinero(premio_final)
 	
-	print("premio total" + str(premio_total))
-	print("premio " + str(premio_final))
 	
 func actualizar_vida_ruedas(vida):
 	progress_ruedas.value = vida

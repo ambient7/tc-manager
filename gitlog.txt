@@ -1,0 +1,498 @@
+f256673 2026-05-16 Initial commit
+A	README.md
+
+2e22026 2026-05-16 primeras clases
+A	TC_Manager/.classpath
+A	TC_Manager/.gitignore
+A	TC_Manager/.project
+A	TC_Manager/.settings/org.eclipse.core.resources.prefs
+A	TC_Manager/.settings/org.eclipse.jdt.core.prefs
+A	TC_Manager/src/entidades/Base.java
+A	TC_Manager/src/entidades/Equipo.java
+A	TC_Manager/src/entidades/Evento.java
+A	TC_Manager/src/entidades/Miembro.java
+A	TC_Manager/src/module-info.java
+
+d35a569 2026-05-22 intento de prueba de clase principal e interfaz basica (no anda)
+M	TC_Manager/src/entidades/Base.java
+M	TC_Manager/src/entidades/Equipo.java
+M	TC_Manager/src/entidades/Evento.java
+A	TC_Manager/src/entidades/GeneradorEntidades.java
+D	TC_Manager/src/entidades/Miembro.java
+A	TC_Manager/src/entidades/Piloto.java
+A	TC_Manager/src/interfaz/Interfaz.java
+M	TC_Manager/src/module-info.java
+
+96eda9e 2026-05-26 prueba de interfaz con generador de piloto (si funciona)
+D	TC_Manager/.settings/org.eclipse.core.resources.prefs
+D	TC_Manager/.settings/org.eclipse.jdt.core.prefs
+M	TC_Manager/src/entidades/Base.java
+M	TC_Manager/src/entidades/Equipo.java
+M	TC_Manager/src/entidades/Evento.java
+M	TC_Manager/src/entidades/GeneradorEntidades.java
+M	TC_Manager/src/interfaz/Interfaz.java
+D	TC_Manager/src/module-info.java
+
+5c5067d 2026-05-29 se intento
+A	.idea/.gitignore
+A	.idea/misc.xml
+A	.idea/modules.xml
+A	.idea/tc-manager.iml
+A	.idea/vcs.xml
+A	TC_Manager/src/Main.java
+M	TC_Manager/src/entidades/Base.java
+M	TC_Manager/src/entidades/GeneradorEntidades.java
+M	TC_Manager/src/entidades/Piloto.java
+M	TC_Manager/src/interfaz/Interfaz.java
+A	TC_Manager/src/interfaz/Tienda.java
+
+5c0208c 2026-05-29 se intento
+A	out/production/tc-manager/Main.class
+A	out/production/tc-manager/entidades/Base.class
+A	out/production/tc-manager/entidades/Equipo.class
+A	out/production/tc-manager/entidades/Evento.class
+A	out/production/tc-manager/entidades/GeneradorEntidades.class
+A	out/production/tc-manager/entidades/Piloto.class
+A	out/production/tc-manager/interfaz/Interfaz.class
+A	out/production/tc-manager/interfaz/Tienda.class
+
+c96318d 2026-06-20 migracion a godot
+R100	.idea/.gitignore	JAVA(descontinuado)/.idea/.gitignore
+R100	.idea/misc.xml	JAVA(descontinuado)/.idea/misc.xml
+R100	.idea/modules.xml	JAVA(descontinuado)/.idea/modules.xml
+R100	.idea/tc-manager.iml	JAVA(descontinuado)/.idea/tc-manager.iml
+R100	.idea/vcs.xml	JAVA(descontinuado)/.idea/vcs.xml
+R100	TC_Manager/.classpath	JAVA(descontinuado)/TC_Manager/.classpath
+R100	TC_Manager/.gitignore	JAVA(descontinuado)/TC_Manager/.gitignore
+R100	TC_Manager/.project	JAVA(descontinuado)/TC_Manager/.project
+R100	TC_Manager/src/Main.java	JAVA(descontinuado)/TC_Manager/src/Main.java
+R100	TC_Manager/src/entidades/Base.java	JAVA(descontinuado)/TC_Manager/src/entidades/Base.java
+R100	TC_Manager/src/entidades/Equipo.java	JAVA(descontinuado)/TC_Manager/src/entidades/Equipo.java
+R100	TC_Manager/src/entidades/Evento.java	JAVA(descontinuado)/TC_Manager/src/entidades/Evento.java
+R100	TC_Manager/src/entidades/GeneradorEntidades.java	JAVA(descontinuado)/TC_Manager/src/entidades/GeneradorEntidades.java
+R100	TC_Manager/src/entidades/Piloto.java	JAVA(descontinuado)/TC_Manager/src/entidades/Piloto.java
+R100	TC_Manager/src/interfaz/Interfaz.java	JAVA(descontinuado)/TC_Manager/src/interfaz/Interfaz.java
+R100	TC_Manager/src/interfaz/Tienda.java	JAVA(descontinuado)/TC_Manager/src/interfaz/Tienda.java
+R100	out/production/tc-manager/Main.class	JAVA(descontinuado)/out/production/tc-manager/Main.class
+R100	out/production/tc-manager/entidades/Base.class	JAVA(descontinuado)/out/production/tc-manager/entidades/Base.class
+R100	out/production/tc-manager/entidades/Equipo.class	JAVA(descontinuado)/out/production/tc-manager/entidades/Equipo.class
+R100	out/production/tc-manager/entidades/Evento.class	JAVA(descontinuado)/out/production/tc-manager/entidades/Evento.class
+R100	out/production/tc-manager/entidades/GeneradorEntidades.class	JAVA(descontinuado)/out/production/tc-manager/entidades/GeneradorEntidades.class
+R100	out/production/tc-manager/entidades/Piloto.class	JAVA(descontinuado)/out/production/tc-manager/entidades/Piloto.class
+R100	out/production/tc-manager/interfaz/Interfaz.class	JAVA(descontinuado)/out/production/tc-manager/interfaz/Interfaz.class
+R100	out/production/tc-manager/interfaz/Tienda.class	JAVA(descontinuado)/out/production/tc-manager/interfaz/Tienda.class
+A	tc-manager/.editorconfig
+A	tc-manager/.gitattributes
+A	tc-manager/.gitignore
+A	tc-manager/assets/godot_icons/README.md
+A	tc-manager/assets/godot_icons/SCsub
+A	tc-manager/assets/godot_icons/editor_icons_builders.py
+A	tc-manager/project.godot
+A	tc-manager/scn/master.tscn
+A	tc-manager/scn/ventanas/elementos equipo/item_piloto.tscn
+A	tc-manager/scn/ventanas/elementos equipo/item_piloto_personal.tscn
+A	tc-manager/scn/ventanas/elementos equipo/item_piloto_tienda.tscn
+A	tc-manager/scn/ventanas/ventana_equipo.tscn
+A	tc-manager/scripts/equipo.gd
+A	tc-manager/scripts/equipo.gd.uid
+A	tc-manager/scripts/juego.gd
+A	tc-manager/scripts/juego.gd.uid
+A	tc-manager/scripts/master.gd
+A	tc-manager/scripts/master.gd.uid
+A	tc-manager/scripts/piloto.gd
+A	tc-manager/scripts/piloto.gd.uid
+A	tc-manager/scripts/ui/elementos/item_piloto.gd
+A	tc-manager/scripts/ui/elementos/item_piloto.gd.uid
+A	tc-manager/scripts/ui/elementos/item_piloto_personal.gd
+A	tc-manager/scripts/ui/elementos/item_piloto_personal.gd.uid
+A	tc-manager/scripts/ui/elementos/item_piloto_tienda.gd
+A	tc-manager/scripts/ui/elementos/item_piloto_tienda.gd.uid
+A	tc-manager/scripts/ui/ventana_equipo.gd
+A	tc-manager/scripts/ui/ventana_equipo.gd.uid
+
+6efed8d 2026-06-22 base para el entrenamiento
+A	tc-manager/resources/autos/godpilot.tres
+M	tc-manager/scn/master.tscn
+M	tc-manager/scn/ventanas/elementos equipo/item_piloto_personal.tscn
+M	tc-manager/scn/ventanas/ventana_equipo.tscn
+A	tc-manager/scripts/autos/auto.gd
+A	tc-manager/scripts/autos/auto.gd.uid
+M	tc-manager/scripts/master.gd
+M	tc-manager/scripts/piloto.gd
+M	tc-manager/scripts/ui/elementos/item_piloto.gd
+M	tc-manager/scripts/ui/elementos/item_piloto_personal.gd
+M	tc-manager/scripts/ui/elementos/item_piloto_tienda.gd
+M	tc-manager/scripts/ui/ventana_equipo.gd
+
+e983854 2026-06-23 Nuevo item de noticia para noticias y eventos
+A	tc-manager/scn/ventanas/elementos equipo/item_noticia.tscn
+M	tc-manager/scn/ventanas/ventana_equipo.tscn
+
+93d9ca5 2026-06-26 eventos y noticias
+M	tc-manager/project.godot
+A	tc-manager/resources/noticias/ENTRENAMIENTO_EXITO.tres
+A	tc-manager/resources/noticias/ENTRENAMIENTO_PROXIMO.tres
+A	tc-manager/resources/noticias/ENTRENAMIENTO_TERMINADO.tres
+R075	tc-manager/resources/autos/godpilot.tres	tc-manager/resources/pilotos/godpilot.tres
+A	tc-manager/scn/ventanas/elementos equipo/item_evento.tscn
+A	tc-manager/scn/ventanas/elementos equipo/item_noticia.gd
+A	tc-manager/scn/ventanas/elementos equipo/item_noticia.gd.uid
+M	tc-manager/scn/ventanas/elementos equipo/item_noticia.tscn
+A	tc-manager/scn/ventanas/elementos equipo/separador_dia.tscn
+M	tc-manager/scn/ventanas/ventana_equipo.tscn
+M	tc-manager/scripts/master.gd
+A	tc-manager/scripts/noticia.gd
+A	tc-manager/scripts/noticia.gd.uid
+A	tc-manager/scripts/noticias_bd.gd
+A	tc-manager/scripts/noticias_bd.gd.uid
+M	tc-manager/scripts/ui/elementos/item_piloto.gd
+M	tc-manager/scripts/ui/elementos/item_piloto_personal.gd
+M	tc-manager/scripts/ui/ventana_equipo.gd
+
+3d243da 2026-06-26 clases de auto actualizada y clases de piezas
+A	tc-manager/resources/autitardos/Clio.tres
+A	tc-manager/resources/partes/motores/multivalvula450hp.tres
+M	tc-manager/scripts/autos/auto.gd
+A	tc-manager/scripts/partes/motor.gd
+A	tc-manager/scripts/partes/motor.gd.uid
+A	tc-manager/scripts/partes/ruedas.gd
+A	tc-manager/scripts/partes/ruedas.gd.uid
+M	tc-manager/scripts/ui/ventana_equipo.gd
+A	tcmanagerCalculos.drawio
+
+65f86f5 2026-06-26 escena de test de carrera
+M	tc-manager/resources/autitardos/Clio.tres
+M	tc-manager/resources/partes/motores/multivalvula450hp.tres
+A	tc-manager/scn/test/carrerucha.tscn
+M	tc-manager/scn/ventanas/ventana_equipo.tscn
+
+5c22760 2026-06-29 Inicio de carreara
+A	.$tcmanagerCalculos.drawio.bkp
+A	tc-manager/@icons picker.html
+A	tc-manager/addons/at-icons/LICENSE.txt
+A	tc-manager/addons/at-icons/at-icons.gd
+A	tc-manager/addons/at-icons/at-icons.gd.uid
+A	tc-manager/addons/at-icons/plugin.cfg
+A	tc-manager/assets/311-3115851_rayo-mcqueen-wallpaper-disney-cars-lightning-mcqueen.png
+A	tc-manager/assets/311-3115851_rayo-mcqueen-wallpaper-disney-cars-lightning-mcqueen_13percent.png
+A	tc-manager/godot_dump.txt
+M	tc-manager/resources/autitardos/Clio.tres
+A	tc-manager/resources/partes/ruedas/ruedaspromax.tres
+A	tc-manager/scn/ventanas/carrera.tscn
+A	tc-manager/scn/ventanas/pista_base.tscn
+A	tc-manager/scripts/carrera/carrera.gd
+A	tc-manager/scripts/carrera/carrera.gd.uid
+A	tc-manager/scripts/carrera/estado_carrera_piloto.gd
+A	tc-manager/scripts/carrera/estado_carrera_piloto.gd.uid
+A	tc-manager/scripts/carrera/pista_base.gd
+A	tc-manager/scripts/carrera/pista_base.gd.uid
+A	tc-manager/scripts/carrera/segmento_pista.gd
+A	tc-manager/scripts/carrera/segmento_pista.gd.uid
+A	tc-manager/scripts/carrera/simulador_carrera.gd
+A	tc-manager/scripts/carrera/simulador_carrera.gd.uid
+M	tc-manager/scripts/partes/ruedas.gd
+M	tc-manager/scripts/piloto.gd
+M	tcmanagerCalculos.drawio
+
+2c61e3a 2026-07-04 Carrera simulada
+A	tc-manager/assets/autos/whatsappcar.jpg
+M	tc-manager/godot_dump.txt
+M	tc-manager/project.godot
+A	tc-manager/resources/autitardos/Whatsapp_car.tres
+A	tc-manager/resources/partes/motores/motor_whatsapp.tres
+M	tc-manager/resources/partes/motores/multivalvula450hp.tres
+A	tc-manager/resources/pilotos/cristian.tres
+A	tc-manager/scn/test/carrerucha.gd
+A	tc-manager/scn/test/carrerucha.gd.uid
+M	tc-manager/scn/test/carrerucha.tscn
+M	tc-manager/scn/ventanas/carrera.tscn
+M	tc-manager/scn/ventanas/pista_base.tscn
+M	tc-manager/scripts/autos/auto.gd
+M	tc-manager/scripts/carrera/carrera.gd
+A	tc-manager/scripts/carrera/estrategia_ia.gd
+A	tc-manager/scripts/carrera/estrategia_ia.gd.uid
+M	tc-manager/scripts/carrera/pista_base.gd
+M	tc-manager/scripts/carrera/segmento_pista.gd
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+M	tc-manager/scripts/juego.gd
+
+ef0bc0e 2026-07-04 pista obligado
+A	tc-manager/assets/pistas/Obligado.png
+M	tc-manager/resources/autitardos/Whatsapp_car.tres
+A	tc-manager/resources/pistas/pista_obligado.tscn
+M	tc-manager/scn/test/carrerucha.tscn
+M	tc-manager/scn/ventanas/pista_base.tscn
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+
+79bc38e 2026-07-05 Contador vueltas
+M	tc-manager/scn/test/carrerucha.tscn
+M	tc-manager/scn/ventanas/carrera.tscn
+M	tc-manager/scripts/carrera/carrera.gd
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+
+5003727 2026-07-07 lista de corredores
+A	tc-manager/addons/kanban_tasks/LICENSE
+A	tc-manager/addons/kanban_tasks/data/board.gd
+A	tc-manager/addons/kanban_tasks/data/board.gd.uid
+A	tc-manager/addons/kanban_tasks/data/category.gd
+A	tc-manager/addons/kanban_tasks/data/category.gd.uid
+A	tc-manager/addons/kanban_tasks/data/kanban_resource.gd
+A	tc-manager/addons/kanban_tasks/data/kanban_resource.gd.uid
+A	tc-manager/addons/kanban_tasks/data/layout.gd
+A	tc-manager/addons/kanban_tasks/data/layout.gd.uid
+A	tc-manager/addons/kanban_tasks/data/settings.gd
+A	tc-manager/addons/kanban_tasks/data/settings.gd.uid
+A	tc-manager/addons/kanban_tasks/data/stage.gd
+A	tc-manager/addons/kanban_tasks/data/stage.gd.uid
+A	tc-manager/addons/kanban_tasks/data/step.gd
+A	tc-manager/addons/kanban_tasks/data/step.gd.uid
+A	tc-manager/addons/kanban_tasks/data/task.gd
+A	tc-manager/addons/kanban_tasks/data/task.gd.uid
+A	tc-manager/addons/kanban_tasks/edit_label/edit_label.gd
+A	tc-manager/addons/kanban_tasks/edit_label/edit_label.gd.uid
+A	tc-manager/addons/kanban_tasks/expand_button/expand_button.gd
+A	tc-manager/addons/kanban_tasks/expand_button/expand_button.gd.uid
+A	tc-manager/addons/kanban_tasks/plugin.cfg
+A	tc-manager/addons/kanban_tasks/plugin.gd
+A	tc-manager/addons/kanban_tasks/plugin.gd.uid
+A	tc-manager/addons/kanban_tasks/plugin_singleton/singletons.gd
+A	tc-manager/addons/kanban_tasks/plugin_singleton/singletons.gd.uid
+A	tc-manager/addons/kanban_tasks/standalone_plugin.gd
+A	tc-manager/addons/kanban_tasks/standalone_plugin.gd.uid
+A	tc-manager/addons/kanban_tasks/uuid/LICENSE
+A	tc-manager/addons/kanban_tasks/uuid/uuid.gd
+A	tc-manager/addons/kanban_tasks/uuid/uuid.gd.uid
+A	tc-manager/addons/kanban_tasks/view/board/board.gd
+A	tc-manager/addons/kanban_tasks/view/board/board.gd.uid
+A	tc-manager/addons/kanban_tasks/view/board/board.tscn
+A	tc-manager/addons/kanban_tasks/view/category/category_popup_menu.gd
+A	tc-manager/addons/kanban_tasks/view/category/category_popup_menu.gd.uid
+A	tc-manager/addons/kanban_tasks/view/details/details.gd
+A	tc-manager/addons/kanban_tasks/view/details/details.gd.uid
+A	tc-manager/addons/kanban_tasks/view/details/details.tscn
+A	tc-manager/addons/kanban_tasks/view/details/step_entry.gd
+A	tc-manager/addons/kanban_tasks/view/details/step_entry.gd.uid
+A	tc-manager/addons/kanban_tasks/view/details/step_holder.gd
+A	tc-manager/addons/kanban_tasks/view/details/step_holder.gd.uid
+A	tc-manager/addons/kanban_tasks/view/details/step_holder.tscn
+A	tc-manager/addons/kanban_tasks/view/documentation/documentation.tscn
+A	tc-manager/addons/kanban_tasks/view/edit_context.gd
+A	tc-manager/addons/kanban_tasks/view/edit_context.gd.uid
+A	tc-manager/addons/kanban_tasks/view/filter.gd
+A	tc-manager/addons/kanban_tasks/view/filter.gd.uid
+A	tc-manager/addons/kanban_tasks/view/settings/categories/categories.gd
+A	tc-manager/addons/kanban_tasks/view/settings/categories/categories.gd.uid
+A	tc-manager/addons/kanban_tasks/view/settings/categories/categories.tscn
+A	tc-manager/addons/kanban_tasks/view/settings/categories/category_entry.gd
+A	tc-manager/addons/kanban_tasks/view/settings/categories/category_entry.gd.uid
+A	tc-manager/addons/kanban_tasks/view/settings/general/general.gd
+A	tc-manager/addons/kanban_tasks/view/settings/general/general.gd.uid
+A	tc-manager/addons/kanban_tasks/view/settings/general/general.tscn
+A	tc-manager/addons/kanban_tasks/view/settings/settings.gd
+A	tc-manager/addons/kanban_tasks/view/settings/settings.gd.uid
+A	tc-manager/addons/kanban_tasks/view/settings/settings.tscn
+A	tc-manager/addons/kanban_tasks/view/settings/stages/stages.gd
+A	tc-manager/addons/kanban_tasks/view/settings/stages/stages.gd.uid
+A	tc-manager/addons/kanban_tasks/view/settings/stages/stages.tscn
+A	tc-manager/addons/kanban_tasks/view/shortcuts.gd
+A	tc-manager/addons/kanban_tasks/view/shortcuts.gd.uid
+A	tc-manager/addons/kanban_tasks/view/stage/stage.gd
+A	tc-manager/addons/kanban_tasks/view/stage/stage.gd.uid
+A	tc-manager/addons/kanban_tasks/view/stage/stage.tscn
+A	tc-manager/addons/kanban_tasks/view/start/start.gd
+A	tc-manager/addons/kanban_tasks/view/start/start.gd.uid
+A	tc-manager/addons/kanban_tasks/view/start/start.tscn
+A	tc-manager/addons/kanban_tasks/view/task/autosize_label.gd
+A	tc-manager/addons/kanban_tasks/view/task/autosize_label.gd.uid
+A	tc-manager/addons/kanban_tasks/view/task/task.gd
+A	tc-manager/addons/kanban_tasks/view/task/task.gd.uid
+A	tc-manager/addons/kanban_tasks/view/task/task.tscn
+A	tc-manager/addons/kanban_tasks/view/tooltip.gd
+A	tc-manager/addons/kanban_tasks/view/tooltip.gd.uid
+A	tc-manager/kanban_tasks_data.kanban
+M	tc-manager/project.godot
+M	tc-manager/resources/pistas/pista_obligado.tscn
+M	tc-manager/scn/test/carrerucha.tscn
+D	tc-manager/scn/ventanas/carrera.tscn
+A	tc-manager/scn/ventanas/carrera/carrera.tscn
+A	tc-manager/scn/ventanas/carrera/item_posicion.gd
+A	tc-manager/scn/ventanas/carrera/item_posicion.gd.uid
+A	tc-manager/scn/ventanas/carrera/item_posicion.tscn
+R074	tc-manager/scn/ventanas/pista_base.tscn	tc-manager/scn/ventanas/carrera/pista_base.tscn
+M	tc-manager/scripts/carrera/carrera.gd
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+
+fba52f1 2026-07-14 Entrada a boxes con icono en lista de posiciones
+M	tc-manager/kanban_tasks_data.kanban
+A	tc-manager/proyecto_completo.txt
+A	tc-manager/resources/partes/ruedas/rueda_ciruja.tres
+M	tc-manager/resources/pistas/pista_obligado.tscn
+M	tc-manager/scn/ventanas/carrera/item_posicion.gd
+M	tc-manager/scn/ventanas/carrera/pista_base.tscn
+M	tc-manager/scripts/carrera/carrera.gd
+M	tc-manager/scripts/carrera/estado_carrera_piloto.gd
+M	tc-manager/scripts/carrera/pista_base.gd
+M	tc-manager/scripts/carrera/segmento_pista.gd
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+A	tc-manager/todo_el_proyecto.txt
+
+1b91ae1 2026-07-17 pista spa (sin terminar)
+A	tc-manager/assets/pistas/Circuit_de_Spa-Francorchamps.webp
+A	tc-manager/resources/pistas/pista_spa.tscn
+
+1d7a3ac 2026-07-17 progreso en pista spa y cambio en vista debug
+M	tc-manager/resources/pistas/pista_spa.tscn
+M	tc-manager/scn/master.tscn
+M	tc-manager/scripts/carrera/pista_base.gd
+
+99c7b6e 2026-07-17 pista spa segmentos
+M	tc-manager/resources/pistas/pista_spa.tscn
+M	tc-manager/scripts/carrera/pista_base.gd
+
+db1ee97 2026-07-17 Mecanicos
+M	tc-manager/kanban_tasks_data.kanban
+M	tc-manager/resources/partes/ruedas/rueda_ciruja.tres
+M	tc-manager/resources/pilotos/cristian.tres
+M	tc-manager/resources/pilotos/godpilot.tres
+A	tc-manager/scn/ventanas/elementos equipo/item_mecanico.tscn
+A	tc-manager/scn/ventanas/elementos equipo/item_mecanico_tienda.gd
+A	tc-manager/scn/ventanas/elementos equipo/item_mecanico_tienda.gd.uid
+A	tc-manager/scn/ventanas/elementos equipo/item_mecanico_tienda.tscn
+M	tc-manager/scn/ventanas/elementos equipo/item_piloto.tscn
+M	tc-manager/scn/ventanas/elementos equipo/item_piloto_personal.tscn
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+M	tc-manager/scripts/equipo.gd
+M	tc-manager/scripts/juego.gd
+M	tc-manager/scripts/master.gd
+A	tc-manager/scripts/personal/mecanico.gd
+A	tc-manager/scripts/personal/mecanico.gd.uid
+R100	tc-manager/scripts/piloto.gd	tc-manager/scripts/personal/piloto.gd
+R100	tc-manager/scripts/piloto.gd.uid	tc-manager/scripts/personal/piloto.gd.uid
+M	tc-manager/scripts/ui/elementos/item_piloto.gd
+M	tc-manager/scripts/ui/ventana_equipo.gd
+
+276adf8 2026-07-17 Merge branch 'main' of https://github.com/ambient7/tc-manager
+682375c 2026-07-17 bug
+M	tc-manager/scn/ventanas/elementos equipo/item_mecanico_tienda.gd
+
+09b5e71 2026-07-17 bug de mecanicos solucionado
+M	tc-manager/scn/ventanas/elementos equipo/item_mecanico_tienda.gd
+M	tc-manager/scripts/ui/ventana_equipo.gd
+
+1d14fb4 2026-07-28 control de jugador, entrada a boxes y distincion del jugador entre corredores
+M	tc-manager/kanban_tasks_data.kanban
+M	tc-manager/scn/ventanas/carrera/carrera.tscn
+M	tc-manager/scripts/carrera/carrera.gd
+M	tc-manager/scripts/carrera/estado_carrera_piloto.gd
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+M	tc-manager/scripts/equipo.gd
+M	tc-manager/scripts/juego.gd
+
+b7cdb07 2026-07-28 Merge branch 'main' of https://github.com/ambient7/tc-manager
+b9be094 2026-07-29 relacion de mecanicos con tiempo en boxes
+M	tc-manager/kanban_tasks_data.kanban
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+
+26dd2e3 2026-07-29 tienda de autos, compra de autos y vista en pestaña de personal
+A	tc-manager/assets/autos/clio.jpg
+M	tc-manager/kanban_tasks_data.kanban
+M	tc-manager/resources/autitardos/Clio.tres
+M	tc-manager/resources/autitardos/Whatsapp_car.tres
+A	tc-manager/scn/ventanas/elementos equipo/item_auto.gd
+A	tc-manager/scn/ventanas/elementos equipo/item_auto.gd.uid
+A	tc-manager/scn/ventanas/elementos equipo/item_auto.tscn
+A	tc-manager/scn/ventanas/elementos equipo/item_auto_equipo.tscn
+A	tc-manager/scn/ventanas/elementos equipo/item_auto_tienda.gd
+A	tc-manager/scn/ventanas/elementos equipo/item_auto_tienda.gd.uid
+A	tc-manager/scn/ventanas/elementos equipo/item_auto_tienda.tscn
+M	tc-manager/scn/ventanas/elementos equipo/item_mecanico.tscn
+M	tc-manager/scn/ventanas/elementos equipo/item_mecanico_tienda.tscn
+M	tc-manager/scn/ventanas/ventana_equipo.tscn
+M	tc-manager/scripts/autos/auto.gd
+M	tc-manager/scripts/juego.gd
+M	tc-manager/scripts/ui/ventana_equipo.gd
+
+e90df12 2026-08-02 pantalla de inicio de carrera, seleccion de auto piloto y mecanicos
+M	tc-manager/kanban_tasks_data.kanban
+M	tc-manager/resources/partes/motores/multivalvula450hp.tres
+M	tc-manager/scn/ventanas/carrera/carrera.tscn
+M	tc-manager/scn/ventanas/carrera/item_posicion.gd
+M	tc-manager/scn/ventanas/carrera/item_posicion.tscn
+A	tc-manager/scn/ventanas/elementos equipo/item_auto_carrera.gd
+A	tc-manager/scn/ventanas/elementos equipo/item_auto_carrera.gd.uid
+A	tc-manager/scn/ventanas/elementos equipo/item_auto_carrera.tscn
+M	tc-manager/scn/ventanas/elementos equipo/item_auto_tienda.gd
+A	tc-manager/scn/ventanas/elementos equipo/item_mecanico_carrera.gd
+A	tc-manager/scn/ventanas/elementos equipo/item_mecanico_carrera.gd.uid
+A	tc-manager/scn/ventanas/elementos equipo/item_mecanico_carrera.tscn
+A	tc-manager/scn/ventanas/elementos equipo/item_piloto_carrera.gd
+A	tc-manager/scn/ventanas/elementos equipo/item_piloto_carrera.gd.uid
+A	tc-manager/scn/ventanas/elementos equipo/item_piloto_carrera.tscn
+M	tc-manager/scripts/carrera/carrera.gd
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+M	tc-manager/scripts/juego.gd
+M	tc-manager/scripts/ui/elementos/item_piloto.gd
+
+c7e3c0c 2026-08-06 Pantalla de resultados y vuelta al menu. Vista de carrera se adapta a la ventana correctamente
+M	tc-manager/kanban_tasks_data.kanban
+M	tc-manager/project.godot
+M	tc-manager/scn/ventanas/carrera/carrera.tscn
+M	tc-manager/scn/ventanas/carrera/pista_base.tscn
+M	tc-manager/scn/ventanas/ventana_equipo.tscn
+M	tc-manager/scripts/carrera/carrera.gd
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+M	tc-manager/scripts/juego.gd
+
+87b6a7a 2026-08-07 Se arreglo bug de que todos los pilotos compartian el mismo objeto de rueda
+A	tc-manager/addons/at-icons/icon_browser.tscn
+M	tc-manager/resources/partes/ruedas/ruedaspromax.tres
+M	tc-manager/resources/pistas/pista_obligado.tscn
+M	tc-manager/scn/ventanas/carrera/carrera.tscn
+M	tc-manager/scripts/carrera/carrera.gd
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+M	tc-manager/scripts/partes/ruedas.gd
+
+f824a00 2026-08-11 Pantalla de selección carrera personalizada
+M	tc-manager/kanban_tasks_data.kanban
+M	tc-manager/scn/master.tscn
+A	tc-manager/scn/ventanas/boton_seleccion_pista.gd
+A	tc-manager/scn/ventanas/boton_seleccion_pista.gd.uid
+A	tc-manager/scn/ventanas/carrera_custom.gd
+A	tc-manager/scn/ventanas/carrera_custom.gd.uid
+A	tc-manager/scn/ventanas/carrera_custom.tscn
+M	tc-manager/scn/ventanas/ventana_equipo.tscn
+M	tc-manager/scripts/carrera/carrera.gd
+M	tc-manager/scripts/carrera/estado_carrera_piloto.gd
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+M	tc-manager/scripts/master.gd
+M	tc-manager/scripts/personal/piloto.gd
+M	tc-manager/scripts/ui/ventana_equipo.gd
+
+2d0ff8d 2026-08-12 Sistema de agresividad, choques y dnf
+M	tc-manager/project.godot
+M	tc-manager/scn/test/carrerucha.tscn
+M	tc-manager/scn/ventanas/carrera/carrera.tscn
+M	tc-manager/scn/ventanas/carrera/item_posicion.gd
+M	tc-manager/scn/ventanas/carrera_custom.gd
+M	tc-manager/scn/ventanas/carrera_custom.tscn
+M	tc-manager/scripts/carrera/carrera.gd
+M	tc-manager/scripts/carrera/estado_carrera_piloto.gd
+M	tc-manager/scripts/carrera/estrategia_ia.gd
+M	tc-manager/scripts/carrera/simulador_carrera.gd
+M	tc-manager/scripts/noticia.gd
+
+9fc46d3 2026-08-21 Pista Spa terminada!!!!!!
+M	tc-manager/resources/pistas/pista_spa.tscn
+
+444c64c 2026-08-21 Cambios de stats en auto de pruebas
+M	tc-manager/resources/partes/motores/motor_whatsapp.tres
+M	tc-manager/resources/pistas/pista_obligado.tscn
+M	tc-manager/resources/pistas/pista_spa.tscn
+
+ec5ad33 2026-08-28 visualizacion de segmentos de pista en editor
+M	tc-manager/resources/pistas/pista_spa.tscn
+M	tc-manager/scn/ventanas/carrera/pista_base.tscn
+A	tc-manager/scripts/carrera/dibujador.gd
+A	tc-manager/scripts/carrera/dibujador.gd.uid
+M	tc-manager/scripts/carrera/pista_base.gd
+M	tc-manager/scripts/carrera/segmento_pista.gd

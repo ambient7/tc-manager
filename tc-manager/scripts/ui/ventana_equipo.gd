@@ -136,7 +136,7 @@ func _cargar_autos_todos():
 		if not dir.current_is_dir() and not file_name.begins_with("."):
 			# Crucial export fix: skip .import files and load the original file name
 			if not file_name.ends_with(".import"):
-				var full_path = path_autos.path_join(file_name)
+				var full_path = path_autos.path_join(file_name.trim_suffix(".remap"))
 				var resource = load(full_path)
 				
 				if resource:
@@ -146,8 +146,6 @@ func _cargar_autos_todos():
 		
 	dir.list_dir_end()
 	
-	for a in autos_todos:
-		print(a.nombre)
 	
 func noticia_divisor():
 	var item = SEPARADOR_DIA.instantiate()

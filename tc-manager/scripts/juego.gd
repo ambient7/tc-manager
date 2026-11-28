@@ -1,5 +1,9 @@
 extends Node
 
+# Parámetros de balance de la tienda de pilotos
+const ESCALA_HABILIDAD_TIENDA = 10      # habilidad máxima = calidad del equipo * este valor
+const SALARIO_POR_HABILIDAD_TIENDA = 200
+
 var equipo: Equipo
 var diaActual: int = 1
 var pilotosDisponibles: Array[Piloto] = []
@@ -100,9 +104,10 @@ func generar_piloto():
 	else:
 		p.apellido = generar_apellido() + " " + generar_apellido()
 	
-	p.habilidad = randi_range(1, equipo.calidad)
+	p.habilidad = randi_range(1, equipo.calidad * ESCALA_HABILIDAD_TIENDA)
+	p.experiencia = randi_range(1, 100)
 	p.agresividad = randi_range(20, 80)
-	p.salario = p.habilidad * 1000
+	p.salario = p.habilidad * SALARIO_POR_HABILIDAD_TIENDA
 	p.contratado = true
 	p.estado = "DISPONIBLE"
 	pilotosDisponibles.append(p)

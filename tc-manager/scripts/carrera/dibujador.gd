@@ -49,7 +49,6 @@ func dibujar_segmentos(pista: PistaBase) -> void:
 			var total = 0.0
 			for s in pista.segmentos: 
 				total += s.longitud
-			print(total)
 
 func dibujar_puntos(pista: PistaBase) -> void:
 	if not pista.debug_puntos:
