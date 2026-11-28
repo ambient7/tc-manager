@@ -58,8 +58,9 @@ func _cargar_pistas_todas():
 		# Ensure it's a file, not a directory or a hidden file
 		if not dir.current_is_dir() and not file_name.begins_with("."):
 			# Crucial export fix: skip .import files and load the original file name
+			# En el juego exportado las escenas aparecen como ".tscn.remap": se quita el sufijo
 			if not file_name.ends_with(".import"):
-				var full_path = path.path_join(file_name)
+				var full_path = path.path_join(file_name.trim_suffix(".remap"))
 				var resource = load(full_path)
 				
 				if resource:
